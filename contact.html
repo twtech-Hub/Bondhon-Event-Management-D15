@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Consultation | Bondhon Event Planners</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            maroon: '#780016',
+                            gold: '#D4AF37',
+                            emerald: '#047857',
+                            cream: '#FDFBF7',
+                            dark: '#1C1917'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['System-ui', 'sans-serif'],
+                        serif: ['Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .form-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .form-section.active {
+            display: block;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-brand-cream text-brand-dark overflow-x-hidden selection:bg-brand-gold selection:text-white">
+
+    <button id="navToggle" class="fixed bottom-8 right-8 z-[60] bg-brand-maroon text-brand-gold w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform duration-300 ring-4 ring-brand-cream">
+        <i class="fas fa-bars" id="navIcon"></i>
+    </button>
+
+    <div id="fullScreenNav" class="fixed inset-0 bg-brand-dark/95 backdrop-blur-md z-50 hidden opacity-0 transition-opacity duration-500 flex flex-col items-center justify-center">
+        <div class="text-brand-gold text-4xl mb-8 font-serif italic">Bondhon</div>
+        <nav class="flex flex-col gap-6 text-center text-2xl text-white font-light">
+            <a href="index.html" class="hover:text-brand-gold transition-colors">The Canvas (Home)</a>
+            <a href="weddings.html" class="hover:text-brand-gold transition-colors">Weddings & Holud</a>
+            <a href="corporate.html" class="hover:text-brand-gold transition-colors">Corporate Events</a>
+            <a href="social.html" class="hover:text-brand-gold transition-colors">Social Gatherings</a>
+            <a href="venues.html" class="hover:text-brand-gold transition-colors">Venues</a>
+            <a href="calculator.html" class="hover:text-brand-gold transition-colors">Budget Calculator</a>
+            <a href="gallery.html" class="hover:text-brand-gold transition-colors">Inspiration Gallery</a>
+            <a href="about.html" class="hover:text-brand-gold transition-colors">The Artisans</a>
+            <a href="contact.html" class="hover:text-brand-gold transition-colors text-brand-gold">Book a Consultation</a>
+        </nav>
+    </div>
+
+    <section class="pt-32 pb-20 bg-brand-dark text-white text-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+        
+        <div class="max-w-4xl mx-auto px-6 relative z-10 mt-10">
+            <p class="text-brand-gold tracking-[0.3em] uppercase text-sm mb-6 font-bold">Your Next Chapter Begins Here</p>
+            <h1 class="text-5xl md:text-7xl font-serif mb-6 leading-tight">
+                Let's Curate <br>
+                <span class="italic text-brand-gold">Your Legacy.</span>
+            </h1>
+            <p class="text-xl text-gray-400 font-light max-w-2xl mx-auto mb-10">
+                Whether you have a fully rendered Pinterest board or just a napkin sketch, our lead architects are ready to listen.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-12 bg-brand-cream -mt-10 relative z-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-3xl shadow-xl flex flex-col items-center text-center border-t-4 border-brand-maroon transform hover:-translate-y-2 transition-transform">
+                <div class="w-16 h-16 bg-brand-maroon/10 text-brand-maroon rounded-full flex items-center justify-center text-2xl mb-4"><i class="fas fa-phone-alt"></i></div>
+                <h3 class="font-bold text-xl mb-2">Direct Hotline</h3>
+                <p class="text-gray-500 text-sm mb-4">Available Sat-Thu, 10 AM - 8 PM.</p>
+                <a href="tel:+8801796059406" class="text-brand-maroon font-bold text-lg hover:underline">+88 01796 059 406</a>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow-xl flex flex-col items-center text-center border-t-4 border-brand-emerald transform hover:-translate-y-2 transition-transform">
+                <div class="w-16 h-16 bg-brand-emerald/10 text-brand-emerald rounded-full flex items-center justify-center text-2xl mb-4"><i class="fas fa-envelope"></i></div>
+                <h3 class="font-bold text-xl mb-2">Email Desk</h3>
+                <p class="text-gray-500 text-sm mb-4">Response within 12 business hours.</p>
+                <a href="mailto:hello@bondhonevents.com" class="text-brand-emerald font-bold text-lg hover:underline">hello@bondhonevents.com</a>
+            </div>
+            <div class="bg-white p-8 rounded-3xl shadow-xl flex flex-col items-center text-center border-t-4 border-brand-gold transform hover:-translate-y-2 transition-transform">
+                <div class="w-16 h-16 bg-brand-gold/20 text-brand-gold rounded-full flex items-center justify-center text-2xl mb-4"><i class="fas fa-map-marker-alt"></i></div>
+                <h3 class="font-bold text-xl mb-2">The Studio</h3>
+                <p class="text-gray-500 text-sm mb-4">House 14, Road 11, Block F.</p>
+                <p class="text-brand-gold font-bold text-lg">Banani, Dhaka</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pt-24 pb-8 bg-brand-cream">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-serif text-brand-dark mb-4">What are we planning?</h2>
+            <p class="text-gray-500 mb-10">Select your event type to load the specific consultation form.</p>
+            
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="path-btn active w-full md:w-auto px-8 py-4 rounded-xl border-2 border-brand-maroon bg-brand-maroon text-white font-bold transition-all shadow-lg" data-target="form-wedding" onclick="switchForm('form-wedding')">
+                    <i class="fas fa-rings-wedding mr-2"></i> Wedding & Holud
+                </button>
+                <button class="path-btn w-full md:w-auto px-8 py-4 rounded-xl border-2 border-gray-300 bg-white text-gray-600 hover:border-brand-emerald hover:text-brand-emerald font-bold transition-all" data-target="form-corporate" onclick="switchForm('form-corporate')">
+                    <i class="fas fa-building mr-2"></i> Corporate Event
+                </button>
+                <button class="path-btn w-full md:w-auto px-8 py-4 rounded-xl border-2 border-gray-300 bg-white text-gray-600 hover:border-brand-gold hover:text-brand-gold font-bold transition-all" data-target="form-social" onclick="switchForm('form-social')">
+                    <i class="fas fa-glass-cheers mr-2"></i> Social Party
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="pb-24 bg-brand-cream">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="bg-white p-10 rounded-[3rem] shadow-2xl border border-gray-100 min-h-[500px]">
+                
+                <form id="form-wedding" class="form-section active space-y-6" onsubmit="handleFormSubmit(event, 'Wedding Architect')">
+                    <h3 class="text-2xl font-serif text-brand-maroon mb-6 border-b pb-2">Wedding Consultation Details</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="text" placeholder="Bride/Groom Full Name" required class="w-full p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-maroon outline-none">
+                        <input type="tel" placeholder="Phone Number (WhatsApp Preferred)" required class="w-full p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-maroon outline-none">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs text-gray-500 font-bold uppercase mb-1 ml-1">Proposed Event Date</label>
+                            <input type="date" required class="w-full p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-maroon outline-none text-gray-600">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-500 font-bold uppercase mb-1 ml-1">Event Type(s)</label>
+                            <input type="text" placeholder="e.g. Holud and Reception" class="w-full p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-maroon outline-none">
+                        </div>
+                    </div>
+                    <textarea rows="4" placeholder="Tell us about your dream venue and decor style..." class="w-full p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-maroon outline-none"></textarea>
+                    <button type="submit" class="w-full bg-brand-maroon text-white py-4 rounded-xl font-bold hover:bg-brand-dark transition shadow-lg text-lg">Request Wedding Call</button>
+                </form>
+
+                <form id="form-corporate" class="form-section space-y-6" onsubmit="handleFormSubmit(event, 'B2B Accounts Manager')">
+                    <h3 class="text-2xl font-serif text-brand-emerald mb-6 border-b pb-2">Corporate Event Brief</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="text" placeholder="Company Name" required class="w-full p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-emerald outline-none">
+                        <input type="text" placeholder="Contact Person & Designation" required class="w-full p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-emerald outline-none">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="email" placeholder="Corporate Email Address" required class="w-full p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-emerald outline-none">
+                        <select class="w-full p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-emerald outline-none text-gray-500 appearance-none">
+                            <option>Product Launch</option>
+                            <option>Annual Gala</option>
+                            <option>Townhall / AGM</option>
+                            <option>Brand Activation</option>
+                        </select>
+                    </div>
+                    <textarea rows="4" placeholder="Brief requirements (Guest count, Tech AV needs, Preferred Venue)..." class="w-full p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-emerald outline-none"></textarea>
+                    <button type="submit" class="w-full bg-brand-emerald text-white py-4 rounded-xl font-bold hover:bg-emerald-800 transition shadow-lg text-lg">Submit Corporate RFP</button>
+                </form>
+
+                <form id="form-social" class="form-section space-y-6" onsubmit="handleFormSubmit(event, 'Party Architect')">
+                    <h3 class="text-2xl font-serif text-brand-gold mb-6 border-b pb-2">Private Party Planning</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="text" placeholder="Your Name" required class="w-full p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-gold outline-none">
+                        <input type="tel" placeholder="Phone Number" required class="w-full p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-gold outline-none">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <select class="w-full p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-gold outline-none text-gray-500 appearance-none">
+                            <option>Birthday Party</option>
+                            <option>Anniversary Celebration</option>
+                            <option>Bridal / Baby Shower</option>
+                        </select>
+                        <input type="text" placeholder="Estimated Guest Count" class="w-full p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-gold outline-none">
+                    </div>
+                    <textarea rows="4" placeholder="Any specific themes? (e.g. Minimalist, Superhero, Floral)..." class="w-full p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-gold outline-none"></textarea>
+                    <button type="submit" class="w-full bg-brand-gold text-brand-dark py-4 rounded-xl font-bold hover:bg-brand-dark hover:text-white transition shadow-lg text-lg">Start Planning Fun</button>
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-white border-t border-gray-100">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col lg:flex-row gap-12 items-center">
+            <div class="w-full lg:w-1/2">
+                <h2 class="text-4xl font-serif text-brand-dark mb-4">Winter 2026 Availability</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">The Bangladeshi wedding season runs heavily from November to February. Premium weekend dates are booked 4-6 months in advance. Please plan accordingly to secure our A-Team.</p>
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3"><div class="w-4 h-4 rounded-full bg-brand-maroon"></div> <span class="text-sm font-bold text-gray-700">Fully Booked (Waitlist Only)</span></div>
+                    <div class="flex items-center gap-3"><div class="w-4 h-4 rounded-full bg-brand-gold"></div> <span class="text-sm font-bold text-gray-700">Limited Capacity (1-2 Slots)</span></div>
+                    <div class="flex items-center gap-3"><div class="w-4 h-4 rounded-full bg-gray-200"></div> <span class="text-sm font-bold text-gray-700">Available</span></div>
+                </div>
+            </div>
+            <div class="w-full lg:w-1/2 bg-gray-50 p-6 rounded-3xl border border-gray-200 shadow-inner">
+                <div class="flex justify-between items-center mb-6">
+                    <button class="text-gray-400 hover:text-brand-dark"><i class="fas fa-chevron-left"></i></button>
+                    <h3 class="font-bold text-xl font-serif text-brand-dark">December 2026</h3>
+                    <button class="text-gray-400 hover:text-brand-dark"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="grid grid-cols-7 gap-2 text-center text-sm mb-2 font-bold text-gray-400 uppercase">
+                    <div>Su</div><div>Mo</div><div>Tu</div><div>We</div><div>Th</div><div>Fr</div><div>Sa</div>
+                </div>
+                <div class="grid grid-cols-7 gap-2 text-center text-sm font-bold">
+                    <div class="p-3 text-gray-300">29</div><div class="p-3 text-gray-300">30</div>
+                    <div class="p-3 rounded-lg bg-gray-200">1</div><div class="p-3 rounded-lg bg-gray-200">2</div><div class="p-3 rounded-lg bg-brand-gold text-white shadow">3</div><div class="p-3 rounded-lg bg-brand-maroon text-white shadow">4</div><div class="p-3 rounded-lg bg-brand-maroon text-white shadow">5</div>
+                    <div class="p-3 rounded-lg bg-gray-200">6</div><div class="p-3 rounded-lg bg-gray-200">7</div><div class="p-3 rounded-lg bg-gray-200">8</div><div class="p-3 rounded-lg bg-gray-200">9</div><div class="p-3 rounded-lg bg-brand-gold text-white shadow">10</div><div class="p-3 rounded-lg bg-brand-maroon text-white shadow">11</div><div class="p-3 rounded-lg bg-brand-maroon text-white shadow">12</div>
+                    <div class="col-span-7 text-xs text-gray-400 mt-4 italic">*Mock representation. Live data synced upon consultation.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 bg-red-50 border-y border-red-100">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="w-16 h-16 rounded-full bg-red-100 text-red-600 flex items-center justify-center text-3xl mx-auto mb-4 animate-pulse">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h2 class="text-2xl font-bold text-red-900 mb-2">Event Emergency / Vendor Dropout?</h2>
+            <p class="text-red-700 mb-6">If you are less than 7 days away from your event and your previous decorator or planner has backed out, we have a rapid-response team.</p>
+            <a href="tel:+8801796059406" class="bg-red-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-red-800 transition">Call Rapid Response: +880 1796059406</a>
+        </div>
+    </section>
+
+    <section class="py-0 bg-[#25D366] text-white overflow-hidden group cursor-pointer" onclick="window.location.href='#'">
+        <div class="flex items-center justify-center py-6 gap-6 max-w-7xl mx-auto px-6 transition-transform group-hover:scale-105">
+            <i class="fab fa-whatsapp text-5xl drop-shadow-md"></i>
+            <div>
+                <h3 class="text-2xl font-bold mb-1">We are on WhatsApp!</h3>
+                <p class="text-green-100">Drop us a quick message or share your Pinterest board links directly.</p>
+            </div>
+            <i class="fas fa-arrow-right text-3xl opacity-50 ml-auto group-hover:opacity-100 group-hover:translate-x-2 transition-all"></i>
+        </div>
+    </section>
+
+    <section class="py-24 bg-brand-dark text-white relative">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row gap-16 items-center">
+            <div class="w-full lg:w-1/2">
+                <h2 class="text-4xl font-serif mb-6 text-brand-gold">Visit The Command Center</h2>
+                <p class="text-gray-300 leading-relaxed mb-6">Our studio in Banani isn't just an office. It's a creative laboratory. Come feel the premium fabrics, view scale models of stages, and experience our 3D render station.</p>
+                <div class="flex flex-wrap gap-4 mt-8">
+                    <span class="bg-gray-800 px-4 py-2 rounded-lg text-sm"><i class="fas fa-coffee text-brand-gold mr-2"></i> Excellent Coffee</span>
+                    <span class="bg-gray-800 px-4 py-2 rounded-lg text-sm"><i class="fas fa-car text-brand-gold mr-2"></i> Valet Parking Available</span>
+                    <span class="bg-gray-800 px-4 py-2 rounded-lg text-sm"><i class="fas fa-swatchbook text-brand-gold mr-2"></i> Physical Swatch Library</span>
+                </div>
+            </div>
+            <div class="w-full lg:w-1/2 h-[400px] rounded-[2rem] overflow-hidden border-4 border-gray-800 relative group">
+                <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2074" class="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity">
+                <div class="absolute inset-0 bg-brand-dark/40 group-hover:bg-transparent transition-colors"></div>
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex flex-col items-center pointer-events-none group-hover:opacity-0 transition-opacity">
+                    <i class="fas fa-map-marker-alt text-5xl text-brand-gold mb-2 drop-shadow-lg"></i>
+                    <div class="bg-white text-brand-dark px-4 py-1 rounded font-bold shadow-xl">Get Directions</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white border-b border-gray-100">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-serif text-brand-dark mb-10 text-center">How Booking Works</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h4 class="font-bold text-lg mb-2 text-brand-maroon">1. The Initial Adda</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">After you submit a form, we call to schedule a meet. We discuss vision, dates, and rough budgets.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-2 text-brand-maroon">2. The Proposal</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">Within 48 hours, we present a detailed 20-page proposal including mood boards and line-item costings.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-2 text-brand-maroon">3. The Lock-in</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">A 30% advance secures your dates and locks in our production team. The remaining is milestone-based.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lg mb-2 text-brand-maroon">4. The 3D Render</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">1 month prior, you receive highly accurate 3D architectural renders of your exact venue for final sign-off.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-amber-50">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <h2 class="text-2xl font-serif text-brand-dark mb-4">Already a Bondhon Client?</h2>
+            <p class="text-gray-600 mb-8">Access your live 3D renders, invoice status, and vendor contracts in your dedicated portal.</p>
+            <form class="flex flex-col md:flex-row gap-4 justify-center" onsubmit="event.preventDefault(); alert('Portal login simulated.');">
+                <input type="text" placeholder="Client ID / Email" required class="p-4 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-gold outline-none md:w-64">
+                <input type="password" placeholder="Passcode" required class="p-4 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-gold outline-none md:w-64">
+                <button type="submit" class="bg-brand-dark text-white px-8 py-4 rounded-xl font-bold hover:bg-black transition">Login</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="py-16 bg-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 text-center mb-10">
+            <h2 class="text-2xl font-serif text-brand-dark">Follow our daily hustle on <a href="#" class="text-brand-maroon hover:underline">@BondhonEvents</a></h2>
+        </div>
+        <div class="flex gap-4 overflow-x-auto pb-4 px-6 scrollbar-hide opacity-80 hover:opacity-100 transition-opacity">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=300" class="w-48 h-48 object-cover rounded-xl shrink-0 cursor-pointer hover:-translate-y-2 transition-transform">
+            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=300" class="w-48 h-48 object-cover rounded-xl shrink-0 cursor-pointer hover:-translate-y-2 transition-transform">
+            <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=300" class="w-48 h-48 object-cover rounded-xl shrink-0 cursor-pointer hover:-translate-y-2 transition-transform">
+            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=300" class="w-48 h-48 object-cover rounded-xl shrink-0 cursor-pointer hover:-translate-y-2 transition-transform">
+            <img src="https://images.unsplash.com/photo-1542458567-00c8b6d8cb27?q=80&w=300" class="w-48 h-48 object-cover rounded-xl shrink-0 cursor-pointer hover:-translate-y-2 transition-transform">
+            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=300" class="w-48 h-48 object-cover rounded-xl shrink-0 cursor-pointer hover:-translate-y-2 transition-transform">
+        </div>
+    </section>
+
+    <footer class="bg-brand-dark text-white pt-20 pb-10 rounded-t-[3rem] -mt-10 relative z-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+            <div>
+                <h3 class="text-3xl font-serif text-brand-gold mb-6 italic">Bondhon</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Redefining event architecture in Bangladesh. Creating legacy moments through impeccable design and flawless execution.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+                <h4 class="font-bold text-lg mb-4">Quick Portals</h4>
+                <a href="weddings.html" class="text-gray-400 hover:text-brand-gold transition">Weddings</a>
+                <a href="corporate.html" class="text-gray-400 hover:text-brand-gold transition">Corporate</a>
+                <a href="venues.html" class="text-gray-400 hover:text-brand-gold transition">Venues</a>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-4">Visit Our Studio</h4>
+                <p class="text-gray-400 text-sm mb-2"><i class="fas fa-map-marker-alt text-brand-gold mr-2"></i> Banani, Dhaka, Bangladesh</p>
+                <p class="text-gray-400 text-sm"><i class="fas fa-envelope text-brand-gold mr-2"></i> hello@bondhonevents.com</p>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 text-sm border-t border-gray-800 pt-8">
+            &copy; 2026 Bondhon Event Planners. Designed differently.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Floating Navigation Logic
+        const navToggle = document.getElementById('navToggle');
+        const fullScreenNav = document.getElementById('fullScreenNav');
+        const navIcon = document.getElementById('navIcon');
+        let isNavOpen = false;
+
+        navToggle.addEventListener('click', () => {
+            isNavOpen = !isNavOpen;
+            if (isNavOpen) {
+                fullScreenNav.classList.remove('hidden');
+                setTimeout(() => fullScreenNav.classList.remove('opacity-0'), 10);
+                navIcon.classList.remove('fa-bars');
+                navIcon.classList.add('fa-times');
+            } else {
+                fullScreenNav.classList.add('opacity-0');
+                setTimeout(() => fullScreenNav.classList.add('hidden'), 500);
+                navIcon.classList.remove('fa-times');
+                navIcon.classList.add('fa-bars');
+            }
+        });
+
+        // 2. Dynamic Form Switcher
+        function switchForm(targetId) {
+            // Update Buttons
+            const buttons = document.querySelectorAll('.path-btn');
+            buttons.forEach(btn => {
+                if(btn.getAttribute('data-target') === targetId) {
+                    // Make Active (Maroon theme logic applied loosely based on type, using maroon as base active for all)
+                    btn.classList.add('border-brand-maroon', 'bg-brand-maroon', 'text-white', 'shadow-lg');
+                    btn.classList.remove('border-gray-300', 'bg-white', 'text-gray-600');
+                } else {
+                    // Make Inactive
+                    btn.classList.remove('border-brand-maroon', 'bg-brand-maroon', 'text-white', 'shadow-lg');
+                    btn.classList.add('border-gray-300', 'bg-white', 'text-gray-600');
+                }
+            });
+
+            // Update Forms
+            const forms = document.querySelectorAll('.form-section');
+            forms.forEach(form => {
+                form.classList.remove('active');
+            });
+            
+            const targetForm = document.getElementById(targetId);
+            setTimeout(() => {
+                targetForm.classList.add('active');
+            }, 50); // slight delay for smooth transition
+        }
+
+        // 3. Form Submit Handler
+        function handleFormSubmit(event, roleStr) {
+            event.preventDefault();
+            alert(`Your consultation request has been received securely. A ${roleStr} from Bondhon will contact you shortly.`);
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>

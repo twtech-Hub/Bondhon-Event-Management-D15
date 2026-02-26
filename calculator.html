@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Estimator | Bondhon Event Planners</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            maroon: '#780016',
+                            gold: '#D4AF37',
+                            emerald: '#047857',
+                            cream: '#FDFBF7',
+                            dark: '#1C1917'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['System-ui', 'sans-serif'],
+                        serif: ['Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styling for range slider */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #780016;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #e5e7eb;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-brand-cream text-brand-dark overflow-x-hidden selection:bg-brand-emerald selection:text-white" onload="calculateTotal()">
+
+    <button id="navToggle" class="fixed bottom-8 right-8 z-[60] bg-brand-maroon text-brand-gold w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform duration-300 ring-4 ring-brand-cream">
+        <i class="fas fa-bars" id="navIcon"></i>
+    </button>
+
+    <div id="fullScreenNav" class="fixed inset-0 bg-brand-dark/95 backdrop-blur-md z-50 hidden opacity-0 transition-opacity duration-500 flex flex-col items-center justify-center">
+        <div class="text-brand-gold text-4xl mb-8 font-serif italic">Bondhon</div>
+        <nav class="flex flex-col gap-6 text-center text-2xl text-white font-light">
+            <a href="index.html" class="hover:text-brand-gold transition-colors">The Canvas (Home)</a>
+            <a href="weddings.html" class="hover:text-brand-gold transition-colors">Weddings & Holud</a>
+            <a href="corporate.html" class="hover:text-brand-gold transition-colors">Corporate Events</a>
+            <a href="social.html" class="hover:text-brand-gold transition-colors">Social Gatherings</a>
+            <a href="venues.html" class="hover:text-brand-gold transition-colors">Venues</a>
+            <a href="calculator.html" class="hover:text-brand-gold transition-colors text-brand-gold">Budget Calculator</a>
+            <a href="gallery.html" class="hover:text-brand-gold transition-colors">Inspiration Gallery</a>
+            <a href="about.html" class="hover:text-brand-gold transition-colors">The Artisans</a>
+            <a href="contact.html" class="hover:text-brand-gold transition-colors">Book a Consultation</a>
+        </nav>
+    </div>
+
+    <section class="pt-32 pb-16 bg-brand-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+            <p class="text-brand-gold tracking-widest uppercase text-sm mb-4 font-bold">Transparency First</p>
+            <h1 class="text-5xl md:text-7xl font-serif mb-6">The Interactive <span class="italic text-brand-gold">Blueprint.</span></h1>
+            <p class="text-xl text-gray-300 font-light">
+                No hidden costs. No surprises. Design your event step-by-step and watch the estimated budget adapt in real-time.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-8 bg-brand-emerald text-brand-cream border-y border-emerald-800">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-center items-center gap-12 text-center md:text-left">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full border-2 border-brand-gold flex items-center justify-center text-xl font-bold">1</div>
+                <span class="font-bold">Input Variables</span>
+            </div>
+            <i class="fas fa-arrow-right text-brand-gold hidden md:block"></i>
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full border-2 border-brand-gold flex items-center justify-center text-xl font-bold">2</div>
+                <span class="font-bold">Watch Live Updates</span>
+            </div>
+            <i class="fas fa-arrow-right text-brand-gold hidden md:block"></i>
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full border-2 border-brand-gold flex items-center justify-center text-xl font-bold">3</div>
+                <span class="font-bold">Export Your Quote</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-6 py-16 flex flex-col lg:flex-row gap-12 items-start relative">
+        
+        <div class="w-full lg:w-2/3 space-y-12" id="calculator-inputs">
+            
+            <section class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                <h2 class="text-2xl font-serif text-brand-dark mb-6 border-b border-gray-100 pb-4">1. The Foundation</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <label class="cursor-pointer relative group">
+                        <input type="radio" name="eventType" value="100000" class="peer sr-only calc-input" checked onchange="calculateTotal()">
+                        <div class="p-6 text-center rounded-2xl border-2 border-gray-200 peer-checked:border-brand-maroon peer-checked:bg-brand-maroon/5 hover:bg-gray-50 transition-all">
+                            <i class="fas fa-rings-wedding text-3xl mb-3 text-brand-maroon group-hover:scale-110 transition-transform"></i>
+                            <div class="font-bold text-brand-dark">Wedding / Reception</div>
+                            <div class="text-xs text-gray-400 mt-1">High Complexity</div>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer relative group">
+                        <input type="radio" name="eventType" value="150000" class="peer sr-only calc-input" onchange="calculateTotal()">
+                        <div class="p-6 text-center rounded-2xl border-2 border-gray-200 peer-checked:border-brand-emerald peer-checked:bg-brand-emerald/5 hover:bg-gray-50 transition-all">
+                            <i class="fas fa-building text-3xl mb-3 text-brand-emerald group-hover:scale-110 transition-transform"></i>
+                            <div class="font-bold text-brand-dark">Corporate Event</div>
+                            <div class="text-xs text-gray-400 mt-1">Tech & AV Focused</div>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer relative group">
+                        <input type="radio" name="eventType" value="40000" class="peer sr-only calc-input" onchange="calculateTotal()">
+                        <div class="p-6 text-center rounded-2xl border-2 border-gray-200 peer-checked:border-brand-gold peer-checked:bg-brand-gold/10 hover:bg-gray-50 transition-all">
+                            <i class="fas fa-glass-cheers text-3xl mb-3 text-brand-gold group-hover:scale-110 transition-transform"></i>
+                            <div class="font-bold text-brand-dark">Social Gathering</div>
+                            <div class="text-xs text-gray-400 mt-1">Intimate Setup</div>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <section class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                <div class="flex justify-between items-end mb-6 border-b border-gray-100 pb-4">
+                    <h2 class="text-2xl font-serif text-brand-dark">2. Headcount</h2>
+                    <div class="text-3xl font-bold text-brand-maroon"><span id="guestDisplay">500</span> <span class="text-sm text-gray-500 font-normal">Guests</span></div>
+                </div>
+                <div class="pt-4 pb-8">
+                    <input type="range" id="guestSlider" min="50" max="3000" step="50" value="500" class="w-full calc-input" oninput="document.getElementById('guestDisplay').innerText = this.value; calculateTotal();">
+                    <div class="flex justify-between text-xs text-gray-400 font-bold mt-4 uppercase">
+                        <span>50</span>
+                        <span>1500</span>
+                        <span>3000+</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                <h2 class="text-2xl font-serif text-brand-dark mb-6 border-b border-gray-100 pb-4">3. Venue Category</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <label class="cursor-pointer relative">
+                        <input type="radio" name="venueTier" value="150000" class="peer sr-only calc-input" onchange="calculateTotal()">
+                        <div class="p-4 rounded-xl border-2 border-gray-200 peer-checked:border-brand-dark peer-checked:bg-gray-50 hover:bg-gray-50 transition-all flex flex-col items-center justify-center text-center">
+                            <div class="font-bold text-brand-dark mb-1">Standard Hall</div>
+                            <div class="text-xs text-gray-500">Local Community Halls</div>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer relative">
+                        <input type="radio" name="venueTier" value="350000" class="peer sr-only calc-input" checked onchange="calculateTotal()">
+                        <div class="p-4 rounded-xl border-2 border-gray-200 peer-checked:border-brand-dark peer-checked:bg-gray-50 hover:bg-gray-50 transition-all flex flex-col items-center justify-center text-center">
+                            <div class="font-bold text-brand-dark mb-1">Convention Center</div>
+                            <div class="text-xs text-gray-500">ICCB, Sena Malancha</div>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer relative">
+                        <input type="radio" name="venueTier" value="600000" class="peer sr-only calc-input" onchange="calculateTotal()">
+                        <div class="p-4 rounded-xl border-2 border-gray-200 peer-checked:border-brand-dark peer-checked:bg-gray-50 hover:bg-gray-50 transition-all flex flex-col items-center justify-center text-center">
+                            <div class="font-bold text-brand-dark mb-1">5-Star Hotel</div>
+                            <div class="text-xs text-gray-500">Radisson, Le Méridien</div>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <section class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                <h2 class="text-2xl font-serif text-brand-dark mb-6 border-b border-gray-100 pb-4">4. Decor & Aesthetics</h2>
+                <p class="text-sm text-gray-500 mb-6">Determines the volume of fresh flowers, 3D structures, and lighting complexity.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="decorTier" value="1" class="peer sr-only calc-input" checked onchange="calculateTotal()">
+                        <div class="p-4 rounded-xl border-2 border-gray-200 peer-checked:border-brand-emerald peer-checked:bg-brand-emerald/10 transition-all">
+                            <div class="font-bold text-brand-dark">Elegant Minimal</div>
+                            <div class="text-xs text-gray-500 mt-2">Local flowers, standard stage.</div>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="decorTier" value="1.8" class="peer sr-only calc-input" onchange="calculateTotal()">
+                        <div class="p-4 rounded-xl border-2 border-gray-200 peer-checked:border-brand-emerald peer-checked:bg-brand-emerald/10 transition-all relative overflow-hidden">
+                            <div class="absolute top-0 right-0 bg-brand-emerald text-white text-[10px] font-bold px-2 py-1 rounded-bl-lg">Popular</div>
+                            <div class="font-bold text-brand-dark">Premium Thematic</div>
+                            <div class="text-xs text-gray-500 mt-2">Imported flowers, custom 3D props.</div>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="decorTier" value="3.5" class="peer sr-only calc-input" onchange="calculateTotal()">
+                        <div class="p-4 rounded-xl border-2 border-gray-200 peer-checked:border-brand-emerald peer-checked:bg-brand-emerald/10 transition-all">
+                            <div class="font-bold text-brand-dark">Luxury Bespoke</div>
+                            <div class="text-xs text-gray-500 mt-2">Full ceiling treatments, massive setups.</div>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <section class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                <h2 class="text-2xl font-serif text-brand-dark mb-6 border-b border-gray-100 pb-4">5. Culinary Experience</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="foodTier" value="0" class="peer sr-only calc-input" onchange="calculateTotal()">
+                        <div class="p-4 text-center rounded-xl border-2 border-gray-200 peer-checked:border-orange-500 peer-checked:bg-orange-50 transition-all h-full flex flex-col justify-center">
+                            <div class="font-bold text-brand-dark">No Food</div>
+                            <div class="text-xs text-gray-500">Decor only</div>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="foodTier" value="800" class="peer sr-only calc-input" checked onchange="calculateTotal()">
+                        <div class="p-4 text-center rounded-xl border-2 border-gray-200 peer-checked:border-orange-500 peer-checked:bg-orange-50 transition-all h-full flex flex-col justify-center">
+                            <div class="font-bold text-brand-dark">Classic Kacchi</div>
+                            <div class="text-xs text-gray-500">Tk 800/pp</div>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="foodTier" value="1500" class="peer sr-only calc-input" onchange="calculateTotal()">
+                        <div class="p-4 text-center rounded-xl border-2 border-gray-200 peer-checked:border-orange-500 peer-checked:bg-orange-50 transition-all h-full flex flex-col justify-center">
+                            <div class="font-bold text-brand-dark">Premium Buffet</div>
+                            <div class="text-xs text-gray-500">Tk 1500/pp</div>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="foodTier" value="3500" class="peer sr-only calc-input" onchange="calculateTotal()">
+                        <div class="p-4 text-center rounded-xl border-2 border-gray-200 peer-checked:border-orange-500 peer-checked:bg-orange-50 transition-all h-full flex flex-col justify-center">
+                            <div class="font-bold text-brand-dark">5-Star Catering</div>
+                            <div class="text-xs text-gray-500">Tk 3500/pp</div>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <section class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                <h2 class="text-2xl font-serif text-brand-dark mb-6 border-b border-gray-100 pb-4">6. Enhancements</h2>
+                <div class="space-y-4">
+                    <label class="flex items-center justify-between p-4 rounded-xl border border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <input type="checkbox" name="extras" value="120000" class="w-6 h-6 text-brand-maroon bg-gray-100 border-gray-300 rounded focus:ring-brand-maroon calc-input" onchange="calculateTotal()">
+                            <div>
+                                <div class="font-bold text-brand-dark">Premium Photography & Cinematography</div>
+                                <div class="text-xs text-gray-500">2 Days, Drone coverage, Edited albums.</div>
+                            </div>
+                        </div>
+                        <div class="font-bold text-brand-emerald">+৳1.2L</div>
+                    </label>
+                    <label class="flex items-center justify-between p-4 rounded-xl border border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <input type="checkbox" name="extras" value="45000" class="w-6 h-6 text-brand-maroon bg-gray-100 border-gray-300 rounded focus:ring-brand-maroon calc-input" onchange="calculateTotal()">
+                            <div>
+                                <div class="font-bold text-brand-dark">DJ & Intelligent Light Show</div>
+                                <div class="text-xs text-gray-500">Top Dhaka DJ with moving head lights.</div>
+                            </div>
+                        </div>
+                        <div class="font-bold text-brand-emerald">+৳45k</div>
+                    </label>
+                    <label class="flex items-center justify-between p-4 rounded-xl border border-gray-200 cursor-pointer hover:bg-gray-50 transition-colors">
+                        <div class="flex items-center gap-4">
+                            <input type="checkbox" name="extras" value="25000" class="w-6 h-6 text-brand-maroon bg-gray-100 border-gray-300 rounded focus:ring-brand-maroon calc-input" onchange="calculateTotal()">
+                            <div>
+                                <div class="font-bold text-brand-dark">Cold Fire / Bridal Entry Special</div>
+                                <div class="text-xs text-gray-500">Smoke machine, sparklers, and choreographed entry.</div>
+                            </div>
+                        </div>
+                        <div class="font-bold text-brand-emerald">+৳25k</div>
+                    </label>
+                </div>
+            </section>
+        </div>
+
+        <div class="w-full lg:w-1/3 relative">
+            <div class="sticky top-10 bg-brand-dark text-white rounded-[2rem] shadow-2xl overflow-hidden border border-gray-800">
+                <div class="p-8 pb-4">
+                    <h3 class="text-brand-gold uppercase text-sm font-bold tracking-widest mb-2">Estimated Total</h3>
+                    <div class="text-5xl lg:text-6xl font-serif font-bold text-white mb-2 break-words">
+                        ৳ <span id="grandTotal" class="transition-all duration-300">0</span>
+                    </div>
+                    <p class="text-gray-400 text-xs mt-4 leading-relaxed">*This is an algorithmic estimate to help you plan. Final quotes are generated after a physical consultation and site visit.</p>
+                </div>
+                
+                <div class="bg-gray-900 p-8 border-t border-gray-800">
+                    <h4 class="font-bold text-lg mb-4 text-white">Save this Estimate</h4>
+                    <p class="text-sm text-gray-400 mb-6">Enter your email and we'll send you a detailed PDF breakdown of this configuration.</p>
+                    <form onsubmit="event.preventDefault(); alert('Detailed estimate sent to your email! A representative will call you shortly.');">
+                        <input type="text" placeholder="Your Name" required class="w-full mb-3 p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:ring-1 focus:ring-brand-gold outline-none text-sm">
+                        <input type="email" placeholder="Email Address" required class="w-full mb-4 p-3 rounded-lg bg-gray-800 border border-gray-700 text-white focus:ring-1 focus:ring-brand-gold outline-none text-sm">
+                        <button type="submit" class="w-full bg-brand-gold text-brand-dark py-3 rounded-lg font-bold hover:bg-white transition-colors shadow-lg">Email Me The Quote</button>
+                    </form>
+                    <div class="mt-6 pt-6 border-t border-gray-800 text-center">
+                        <p class="text-xs text-gray-500 mb-2">Need immediate assistance?</p>
+                        <a href="tel:+8801796059406" class="text-brand-emerald font-bold hover:text-white transition-colors"><i class="fas fa-phone mr-2"></i> +88 01796 059 406</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="py-24 bg-white border-t border-gray-100">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-serif text-brand-dark mb-10 text-center">Understanding Your Budget</h2>
+            <div class="space-y-4">
+                <details class="group bg-gray-50 rounded-xl border border-gray-200 p-6 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg list-none text-brand-dark">
+                        Does this estimate include VAT/AIT?
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-brand-maroon"></i></span>
+                    </summary>
+                    <p class="text-gray-600 mt-4 leading-relaxed text-sm">No. Government taxes (15% VAT and applicable AIT) are not included in this rough estimator and will be applied to the final invoice based on standard Bangladesh laws.</p>
+                </details>
+                <details class="group bg-gray-50 rounded-xl border border-gray-200 p-6 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg list-none text-brand-dark">
+                        Why does the 'Decor & Aesthetics' multiplier change the price so much?
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-brand-maroon"></i></span>
+                    </summary>
+                    <p class="text-gray-600 mt-4 leading-relaxed text-sm">Decor scaling is not linear. Upgrading from standard to 'Luxury Bespoke' means building custom wooden structures, importing orchids, and adding specialized intelligent lighting grids, which require larger production teams and longer setup times.</p>
+                </details>
+                <details class="group bg-gray-50 rounded-xl border border-gray-200 p-6 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg list-none text-brand-dark">
+                        Can I customize food options not listed here?
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-brand-maroon"></i></span>
+                    </summary>
+                    <p class="text-gray-600 mt-4 leading-relaxed text-sm">Absolutely. The options provided (Kacchi/Buffet) are common benchmarks. During our consultation, we can build custom menus ranging from traditional Tehari to Continental Fine Dining.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-dark text-white pt-20 pb-10 rounded-t-[3rem] -mt-10 relative z-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+            <div>
+                <h3 class="text-3xl font-serif text-brand-gold mb-6 italic">Bondhon</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Redefining event architecture in Bangladesh. Creating legacy moments through impeccable design and flawless execution.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+                <h4 class="font-bold text-lg mb-4">Quick Portals</h4>
+                <a href="weddings.html" class="text-gray-400 hover:text-brand-gold transition">Weddings</a>
+                <a href="corporate.html" class="text-gray-400 hover:text-brand-gold transition">Corporate</a>
+                <a href="venues.html" class="text-gray-400 hover:text-brand-gold transition">Venues</a>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-4">Visit Our Studio</h4>
+                <p class="text-gray-400 text-sm mb-2"><i class="fas fa-map-marker-alt text-brand-gold mr-2"></i> Banani, Dhaka, Bangladesh</p>
+                <p class="text-gray-400 text-sm"><i class="fas fa-envelope text-brand-gold mr-2"></i> estimate@bondhonevents.com</p>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 text-sm border-t border-gray-800 pt-8">
+            &copy; 2026 Bondhon Event Planners. Designed differently.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Floating Navigation Logic
+        const navToggle = document.getElementById('navToggle');
+        const fullScreenNav = document.getElementById('fullScreenNav');
+        const navIcon = document.getElementById('navIcon');
+        let isNavOpen = false;
+
+        navToggle.addEventListener('click', () => {
+            isNavOpen = !isNavOpen;
+            if (isNavOpen) {
+                fullScreenNav.classList.remove('hidden');
+                setTimeout(() => fullScreenNav.classList.remove('opacity-0'), 10);
+                navIcon.classList.remove('fa-bars');
+                navIcon.classList.add('fa-times');
+            } else {
+                fullScreenNav.classList.add('opacity-0');
+                setTimeout(() => fullScreenNav.classList.add('hidden'), 500);
+                navIcon.classList.remove('fa-times');
+                navIcon.classList.add('fa-bars');
+            }
+        });
+
+        // 2. Calculator Engine Logic
+        function calculateTotal() {
+            // Get base event cost
+            let baseCost = parseInt(document.querySelector('input[name="eventType"]:checked').value);
+            
+            // Get Venue Tier
+            let venueCost = parseInt(document.querySelector('input[name="venueTier"]:checked').value);
+            
+            // Get Guests and Food Cost
+            let guests = parseInt(document.getElementById('guestSlider').value);
+            let foodPerPerson = parseInt(document.querySelector('input[name="foodTier"]:checked').value);
+            let totalFoodCost = guests * foodPerPerson;
+            
+            // Get Decor Multiplier
+            let decorMultiplier = parseFloat(document.querySelector('input[name="decorTier"]:checked').value);
+            
+            // Calculate Decor Cost (Base Event Cost is multiplied by the complexity)
+            let totalDecorCost = baseCost * decorMultiplier;
+
+            // Get Add-ons
+            let extrasCost = 0;
+            document.querySelectorAll('input[name="extras"]:checked').forEach(cb => {
+                extrasCost += parseInt(cb.value);
+            });
+
+            // Master Formula
+            let grandTotal = totalDecorCost + venueCost + totalFoodCost + extrasCost;
+
+            // Update UI with animation
+            const totalDisplay = document.getElementById('grandTotal');
+            
+            // Format to South Asian numbering system (e.g., 15,50,000)
+            const formattedTotal = grandTotal.toLocaleString('en-IN');
+            
+            // Pulse animation trigger
+            totalDisplay.classList.add('opacity-50', 'scale-95');
+            
+            setTimeout(() => {
+                totalDisplay.innerText = formattedTotal;
+                totalDisplay.classList.remove('opacity-50', 'scale-95');
+            }, 150);
+        }
+    </script>
+</body>
+</html>

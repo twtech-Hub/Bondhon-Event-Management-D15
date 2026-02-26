@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Events & Activations | Bondhon Event Planners</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            maroon: '#780016',
+                            gold: '#D4AF37',
+                            emerald: '#047857',
+                            cream: '#FDFBF7',
+                            dark: '#1C1917'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['System-ui', 'sans-serif'],
+                        serif: ['Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-cream text-brand-dark overflow-x-hidden selection:bg-brand-emerald selection:text-white">
+
+    <button id="navToggle" class="fixed bottom-8 right-8 z-[60] bg-brand-maroon text-brand-gold w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform duration-300 ring-4 ring-brand-cream">
+        <i class="fas fa-bars" id="navIcon"></i>
+    </button>
+
+    <div id="fullScreenNav" class="fixed inset-0 bg-brand-dark/95 backdrop-blur-md z-50 hidden opacity-0 transition-opacity duration-500 flex flex-col items-center justify-center">
+        <div class="text-brand-gold text-4xl mb-8 font-serif italic">Bondhon</div>
+        <nav class="flex flex-col gap-6 text-center text-2xl text-white font-light">
+            <a href="index.html" class="hover:text-brand-gold transition-colors">The Canvas (Home)</a>
+            <a href="weddings.html" class="hover:text-brand-gold transition-colors">Weddings & Holud</a>
+            <a href="corporate.html" class="hover:text-brand-gold transition-colors text-brand-gold">Corporate Events</a>
+            <a href="social.html" class="hover:text-brand-gold transition-colors">Social Gatherings</a>
+            <a href="venues.html" class="hover:text-brand-gold transition-colors">Venues</a>
+            <a href="calculator.html" class="hover:text-brand-gold transition-colors">Budget Calculator</a>
+            <a href="gallery.html" class="hover:text-brand-gold transition-colors">Inspiration Gallery</a>
+            <a href="about.html" class="hover:text-brand-gold transition-colors">The Artisans</a>
+            <a href="contact.html" class="hover:text-brand-gold transition-colors">Book a Consultation</a>
+        </nav>
+    </div>
+
+    <section class="min-h-screen flex items-center bg-brand-dark relative overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-40 mix-blend-overlay">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?q=80&w=2070" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute top-1/4 right-1/4 w-96 h-96 bg-brand-emerald rounded-full blur-[120px] opacity-30 animate-pulse z-0"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 relative z-10 w-full mt-20">
+            <div class="border-l-4 border-brand-emerald pl-8 max-w-3xl">
+                <p class="text-brand-gold tracking-[0.2em] uppercase text-sm mb-6 font-bold">B2B Event Architecture</p>
+                <h1 class="text-5xl md:text-7xl font-sans font-bold text-white mb-8 leading-tight">
+                    Elevate Your Brand.<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-emerald to-brand-gold">Dominate The Market.</span>
+                </h1>
+                <p class="text-xl text-gray-300 mb-10 leading-relaxed">
+                    From high-stakes product launches at BICC to massive annual galas for Bangladesh's top conglomerates. We deliver precision, scale, and unparalleled ROI.
+                </p>
+                <button onclick="document.getElementById('corporate-form').scrollIntoView()" class="bg-brand-emerald text-white px-8 py-4 rounded-xl hover:bg-white hover:text-brand-dark transition-colors text-lg font-bold flex items-center gap-3 shadow-lg shadow-brand-emerald/20">
+                    Initiate a Project <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-10 bg-white border-b border-gray-100 overflow-hidden">
+        <div class="text-center mb-4 text-xs text-gray-400 font-bold uppercase tracking-widest">Trusted by leading enterprises in Bangladesh</div>
+        <div class="flex space-x-16 animate-[marquee_25s_linear_infinite] whitespace-nowrap items-center px-4 opacity-60">
+            <span class="text-3xl font-bold font-sans text-gray-800"><i class="fas fa-signal text-brand-emerald mr-2"></i> Telecom BD</span>
+            <span class="text-3xl font-bold font-sans text-gray-800"><i class="fas fa-wallet text-pink-600 mr-2"></i> MobilePay</span>
+            <span class="text-3xl font-bold font-sans text-gray-800"><i class="fas fa-building text-blue-800 mr-2"></i> Square Corp</span>
+            <span class="text-3xl font-bold font-sans text-gray-800"><i class="fas fa-paint-roller text-brand-maroon mr-2"></i> Paint Industries</span>
+            <span class="text-3xl font-bold font-sans text-gray-800"><i class="fas fa-university text-brand-gold mr-2"></i> Bank Asia</span>
+            <span class="text-3xl font-bold font-sans text-gray-800"><i class="fas fa-shopping-cart text-orange-500 mr-2"></i> FMCG Group</span>
+        </div>
+    </section>
+
+    <section class="py-24 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row gap-16 items-center">
+            <div class="w-full lg:w-1/2">
+                <h2 class="text-4xl font-serif text-brand-dark mb-6">Your Event is an Investment.</h2>
+                <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                    In the corporate world, an event is never just a gathering. It's a strategic tool for brand positioning, team retention, and stakeholder engagement. 
+                </p>
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                    At Bondhon, we merge strict project management protocols with avant-garde design. We handle the VAT/AIT compliance, the technical AV riders, and the crisis management, so your executives can focus on networking.
+                </p>
+                <div class="flex gap-8 border-t border-gray-300 pt-8">
+                    <div>
+                        <div class="text-3xl text-brand-emerald font-bold mb-1">100%</div>
+                        <div class="text-sm text-gray-500 uppercase tracking-wide">Compliance</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl text-brand-emerald font-bold mb-1">Zero</div>
+                        <div class="text-sm text-gray-500 uppercase tracking-wide">Downtime</div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full lg:w-1/2 relative">
+                <div class="absolute inset-0 bg-brand-emerald translate-x-4 translate-y-4 rounded-3xl"></div>
+                <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?q=80&w=2070" alt="Corporate Conference" class="relative z-10 rounded-3xl w-full h-[500px] object-cover shadow-xl grayscale hover:grayscale-0 transition-all duration-700">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-gray-50 border-y border-gray-200">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif text-brand-dark mb-4">Enterprise Solutions</h2>
+                <p class="text-gray-500">Hover to explore our specialized corporate event divisions.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="group h-[400px] perspective-1000 cursor-pointer">
+                    <div class="relative w-full h-full transition-transform duration-700 preserve-3d group-hover:rotate-y-180 rounded-2xl shadow-lg">
+                        <div class="absolute inset-0 backface-hidden bg-white border border-gray-200 rounded-2xl p-8 flex flex-col justify-center items-center text-center">
+                            <i class="fas fa-rocket text-5xl text-brand-emerald mb-6"></i>
+                            <h3 class="text-2xl font-bold text-brand-dark">Product Launches</h3>
+                        </div>
+                        <div class="absolute inset-0 backface-hidden bg-brand-emerald text-white rounded-2xl p-8 flex flex-col justify-center rotate-y-180">
+                            <h3 class="text-xl font-bold mb-4 border-b border-white/30 pb-2">Product Launches</h3>
+                            <p class="text-sm leading-relaxed text-brand-cream/90">LED mapping, custom stage fabrication, and dramatic reveals designed to maximize press coverage and social media buzz.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="group h-[400px] perspective-1000 cursor-pointer">
+                    <div class="relative w-full h-full transition-transform duration-700 preserve-3d group-hover:rotate-y-180 rounded-2xl shadow-lg">
+                        <div class="absolute inset-0 backface-hidden bg-white border border-gray-200 rounded-2xl p-8 flex flex-col justify-center items-center text-center">
+                            <i class="fas fa-users-cog text-5xl text-brand-emerald mb-6"></i>
+                            <h3 class="text-2xl font-bold text-brand-dark">Town Halls & AGMs</h3>
+                        </div>
+                        <div class="absolute inset-0 backface-hidden bg-brand-emerald text-white rounded-2xl p-8 flex flex-col justify-center rotate-y-180">
+                            <h3 class="text-xl font-bold mb-4 border-b border-white/30 pb-2">Town Halls & AGMs</h3>
+                            <p class="text-sm leading-relaxed text-brand-cream/90">Flawless AV execution, multi-camera live streaming for global branches, and professional corporate seating arrangements.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="group h-[400px] perspective-1000 cursor-pointer">
+                    <div class="relative w-full h-full transition-transform duration-700 preserve-3d group-hover:rotate-y-180 rounded-2xl shadow-lg">
+                        <div class="absolute inset-0 backface-hidden bg-white border border-gray-200 rounded-2xl p-8 flex flex-col justify-center items-center text-center">
+                            <i class="fas fa-glass-cheers text-5xl text-brand-emerald mb-6"></i>
+                            <h3 class="text-2xl font-bold text-brand-dark">Gala Dinners</h3>
+                        </div>
+                        <div class="absolute inset-0 backface-hidden bg-brand-emerald text-white rounded-2xl p-8 flex flex-col justify-center rotate-y-180">
+                            <h3 class="text-xl font-bold mb-4 border-b border-white/30 pb-2">Annual Gala Dinners</h3>
+                            <p class="text-sm leading-relaxed text-brand-cream/90">Thematic decor, celebrity artist booking, intelligent lighting, and premium banquet management to celebrate your team's success.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="group h-[400px] perspective-1000 cursor-pointer">
+                    <div class="relative w-full h-full transition-transform duration-700 preserve-3d group-hover:rotate-y-180 rounded-2xl shadow-lg">
+                        <div class="absolute inset-0 backface-hidden bg-white border border-gray-200 rounded-2xl p-8 flex flex-col justify-center items-center text-center">
+                            <i class="fas fa-store-alt text-5xl text-brand-emerald mb-6"></i>
+                            <h3 class="text-2xl font-bold text-brand-dark">Brand Activations</h3>
+                        </div>
+                        <div class="absolute inset-0 backface-hidden bg-brand-emerald text-white rounded-2xl p-8 flex flex-col justify-center rotate-y-180">
+                            <h3 class="text-xl font-bold mb-4 border-b border-white/30 pb-2">Brand Activations</h3>
+                            <p class="text-sm leading-relaxed text-brand-cream/90">Mall setups, outdoor promotional booths, and interactive tech-driven consumer engagement zones across Bangladesh.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <style>
+            .perspective-1000 { perspective: 1000px; }
+            .preserve-3d { transform-style: preserve-3d; }
+            .backface-hidden { backface-visibility: hidden; }
+            .rotate-y-180 { transform: rotateY(180deg); }
+        </style>
+    </section>
+
+    <section class="py-20 bg-brand-dark text-white relative" id="stats-section">
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20 z-0"></div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-5xl md:text-7xl font-sans font-bold text-brand-emerald mb-2"><span class="counter" data-target="150">0</span>+</div>
+                <div class="text-gray-400 font-bold uppercase tracking-wider text-sm">Corporate Events</div>
+            </div>
+            <div>
+                <div class="text-5xl md:text-7xl font-sans font-bold text-brand-emerald mb-2"><span class="counter" data-target="50">0</span>K+</div>
+                <div class="text-gray-400 font-bold uppercase tracking-wider text-sm">Attendees Managed</div>
+            </div>
+            <div>
+                <div class="text-5xl md:text-7xl font-sans font-bold text-brand-emerald mb-2"><span class="counter" data-target="35">0</span></div>
+                <div class="text-gray-400 font-bold uppercase tracking-wider text-sm">Partner Venues</div>
+            </div>
+            <div>
+                <div class="text-5xl md:text-7xl font-sans font-bold text-brand-emerald mb-2"><span class="counter" data-target="100">0</span>%</div>
+                <div class="text-gray-400 font-bold uppercase tracking-wider text-sm">Client Retention</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-xl text-brand-emerald font-bold uppercase tracking-widest mb-12 text-center">Case Study Highlight</h2>
+            <div class="bg-white rounded-[3rem] shadow-2xl overflow-hidden flex flex-col md:flex-row border border-gray-100">
+                <div class="w-full md:w-1/2 relative h-[400px] md:h-auto">
+                    <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=2012" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <div class="bg-brand-emerald px-3 py-1 text-xs font-bold uppercase tracking-widest inline-block rounded mb-3">FinTech Launch</div>
+                        <h3 class="text-3xl font-serif">MobilePay Rebranding 2025</h3>
+                        <p class="text-brand-gold">Bangabandhu International Conference Center (BICC)</p>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 p-10 lg:p-16 flex flex-col justify-center">
+                    <h4 class="text-2xl font-bold text-brand-dark mb-4">The Challenge</h4>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Execute a flawless rebranding launch for 1,500 VIP stakeholders, including government ministers, with a strict 12-hour setup window at BICC.</p>
+                    
+                    <h4 class="text-2xl font-bold text-brand-dark mb-4">The Bondhon Execution</h4>
+                    <ul class="space-y-3 text-gray-600 mb-8">
+                        <li><i class="fas fa-check-circle text-brand-emerald mr-2"></i> Deployed a 120ft curved LED wall for immersive presentations.</li>
+                        <li><i class="fas fa-check-circle text-brand-emerald mr-2"></i> Custom-fabricated kinetic stage elements.</li>
+                        <li><i class="fas fa-check-circle text-brand-emerald mr-2"></i> Synchronized RFID badging for seamless crowd management.</li>
+                    </ul>
+                    <a href="#" class="text-brand-emerald font-bold hover:text-brand-dark transition-colors flex items-center gap-2">Read Full Case Study <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[#0a0a0a] text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-sans font-bold mb-4">The Technical Backbone</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto">Great design falls flat without flawless technical execution. We own and operate state-of-the-art AV equipment.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-900 border border-gray-800 p-8 rounded-2xl hover:border-brand-emerald transition-colors">
+                    <i class="fas fa-tv text-4xl text-brand-emerald mb-6"></i>
+                    <h4 class="text-xl font-bold mb-3">LED & Projection Mapping</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">High-pitch LED screens, curved displays, and 3D architectural projection mapping to bring your presentations to life.</p>
+                </div>
+                <div class="bg-gray-900 border border-gray-800 p-8 rounded-2xl hover:border-brand-emerald transition-colors">
+                    <i class="fas fa-volume-up text-4xl text-brand-emerald mb-6"></i>
+                    <h4 class="text-xl font-bold mb-3">Line Array Audio</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Acoustically tuned sound systems ensuring crystal clear speech for VIP keynotes and booming bass for gala entertainment.</p>
+                </div>
+                <div class="bg-gray-900 border border-gray-800 p-8 rounded-2xl hover:border-brand-emerald transition-colors">
+                    <i class="fas fa-lightbulb text-4xl text-brand-emerald mb-6"></i>
+                    <h4 class="text-xl font-bold mb-3">Intelligent Lighting</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">Moving heads, laser shows, and programmed ambient lighting to match your brand's specific hex codes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-brand-cream text-center">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-xl text-brand-maroon font-bold uppercase tracking-widest mb-12">Executive Feedback</h2>
+            <div id="corpTestimonialText" class="text-2xl lg:text-4xl font-sans font-light text-gray-800 min-h-[150px] transition-opacity duration-500">
+                "Bondhon executed our national sales meet at Le Méridien flawlessly. Their attention to corporate compliance and vendor management saved our marketing team weeks of stress."
+            </div>
+            <div class="mt-8">
+                <div id="corpTestimonialAuthor" class="text-lg font-bold text-brand-dark transition-opacity duration-500">
+                    Syed A. Rahman
+                </div>
+                <div id="corpTestimonialTitle" class="text-sm text-brand-emerald uppercase font-bold transition-opacity duration-500">
+                    Head of Marketing, Major FMCG
+                </div>
+            </div>
+            <div class="flex justify-center gap-4 mt-10">
+                <button onclick="prevCorpTestimonial()" class="w-12 h-12 rounded-full border border-gray-400 hover:bg-brand-dark hover:text-white hover:border-brand-dark transition-all"><i class="fas fa-chevron-left"></i></button>
+                <button onclick="nextCorpTestimonial()" class="w-12 h-12 rounded-full border border-gray-400 hover:bg-brand-dark hover:text-white hover:border-brand-dark transition-all"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-0 flex flex-col md:flex-row h-auto md:h-64">
+        <a href="venues.html" class="flex-1 relative group overflow-hidden h-64 md:h-auto">
+            <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?q=80&w=2069" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-brand-dark/70 group-hover:bg-brand-emerald/80 transition-colors flex items-center justify-center">
+                <h3 class="text-white text-2xl font-sans font-bold tracking-wide">5-Star Hotels</h3>
+            </div>
+        </a>
+        <a href="venues.html" class="flex-1 relative group overflow-hidden h-64 md:h-auto">
+            <img src="https://images.unsplash.com/photo-1558403194-611308249627?q=80&w=2070" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-brand-dark/70 group-hover:bg-brand-emerald/80 transition-colors flex items-center justify-center">
+                <h3 class="text-white text-2xl font-sans font-bold tracking-wide">Convention Centers</h3>
+            </div>
+        </a>
+        <a href="venues.html" class="flex-1 relative group overflow-hidden h-64 md:h-auto">
+            <img src="https://images.unsplash.com/photo-1478147424096-4148b594b232?q=80&w=2028" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-brand-dark/70 group-hover:bg-brand-emerald/80 transition-colors flex items-center justify-center">
+                <h3 class="text-white text-2xl font-sans font-bold tracking-wide">Resort Retreats</h3>
+            </div>
+        </a>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-sans font-bold text-brand-dark mb-12 border-l-4 border-brand-emerald pl-4">Procurement & Compliance FAQ</h2>
+            <div class="space-y-4">
+                <details class="group bg-gray-50 rounded-xl border border-gray-200 p-6 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg list-none text-brand-dark">
+                        Are you a registered vendor (BIN/TIN compliant)?
+                        <span class="transition group-open:rotate-180"><i class="fas fa-plus text-brand-emerald"></i></span>
+                    </summary>
+                    <p class="text-gray-600 mt-4 leading-relaxed text-sm">Yes, Bondhon Event Planners is a fully registered entity in Bangladesh. We provide Mushak 6.3 for all VAT challans and comply with all AIT regulations required by corporate procurement departments.</p>
+                </details>
+                <details class="group bg-gray-50 rounded-xl border border-gray-200 p-6 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg list-none text-brand-dark">
+                        Do you handle vendor payments and venue bookings directly?
+                        <span class="transition group-open:rotate-180"><i class="fas fa-plus text-brand-emerald"></i></span>
+                    </summary>
+                    <p class="text-gray-600 mt-4 leading-relaxed text-sm">Yes. We act as a single-point agency. Instead of your finance team processing payments for 15 different vendors (venue, food, AV, artists), you process one master contract with us, and we handle the rest.</p>
+                </details>
+                <details class="group bg-gray-50 rounded-xl border border-gray-200 p-6 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg list-none text-brand-dark">
+                        Can you manage events outside Dhaka?
+                        <span class="transition group-open:rotate-180"><i class="fas fa-plus text-brand-emerald"></i></span>
+                    </summary>
+                    <p class="text-gray-600 mt-4 leading-relaxed text-sm">Absolutely. We frequently handle corporate retreats and dealer meets in Cox's Bazar, Sylhet, and industrial townhalls in Gazipur and Narayanganj.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section id="corporate-form" class="py-24 bg-brand-dark relative">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-brand-emerald opacity-10 rounded-bl-[100px]"></div>
+        
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <div class="bg-gray-900 border border-gray-800 p-10 lg:p-16 rounded-3xl shadow-2xl">
+                <div class="text-center mb-10">
+                    <h2 class="text-4xl font-sans font-bold text-white mb-2">Submit an RFP</h2>
+                    <p class="text-gray-400">Request for Proposal. Our corporate accounts team will reply within 12 business hours.</p>
+                </div>
+                
+                <form class="space-y-6" onsubmit="event.preventDefault(); alert('RFP Submitted successfully. Our B2B team will contact you shortly.'); this.reset();">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-400 mb-2">Company Name</label>
+                            <input type="text" required class="w-full p-4 rounded-xl bg-gray-800 border border-gray-700 text-white focus:ring-2 focus:ring-brand-emerald outline-none transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-400 mb-2">Contact Person & Designation</label>
+                            <input type="text" required class="w-full p-4 rounded-xl bg-gray-800 border border-gray-700 text-white focus:ring-2 focus:ring-brand-emerald outline-none transition-all">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-400 mb-2">Corporate Email</label>
+                            <input type="email" required class="w-full p-4 rounded-xl bg-gray-800 border border-gray-700 text-white focus:ring-2 focus:ring-brand-emerald outline-none transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-400 mb-2">Event Category</label>
+                            <select class="w-full p-4 rounded-xl bg-gray-800 border border-gray-700 text-white focus:ring-2 focus:ring-brand-emerald outline-none transition-all appearance-none">
+                                <option>Product Launch</option>
+                                <option>Annual Gala / Dinner</option>
+                                <option>Conference / Seminar</option>
+                                <option>Brand Activation</option>
+                                <option>Corporate Retreat</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-400 mb-2">Estimated Budget Range (BDT)</label>
+                        <select class="w-full p-4 rounded-xl bg-gray-800 border border-gray-700 text-white focus:ring-2 focus:ring-brand-emerald outline-none transition-all appearance-none">
+                            <option>5 Lakh - 15 Lakh</option>
+                            <option>15 Lakh - 30 Lakh</option>
+                            <option>30 Lakh - 50 Lakh</option>
+                            <option>50 Lakh+</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-400 mb-2">Brief Event Details</label>
+                        <textarea rows="4" class="w-full p-4 rounded-xl bg-gray-800 border border-gray-700 text-white focus:ring-2 focus:ring-brand-emerald outline-none transition-all" placeholder="Tell us about your goals, expected headcount, and preferred venue..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-emerald text-white py-5 rounded-xl text-xl font-bold hover:bg-emerald-600 transition-colors shadow-lg">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-dark text-white pt-20 pb-10 rounded-t-[3rem] -mt-10 relative z-20 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+            <div>
+                <h3 class="text-3xl font-serif text-brand-gold mb-6 italic">Bondhon</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Redefining event architecture in Bangladesh. Creating legacy moments through impeccable design and flawless execution.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+                <h4 class="font-bold text-lg mb-4">Quick Portals</h4>
+                <a href="weddings.html" class="text-gray-400 hover:text-brand-gold transition">Weddings</a>
+                <a href="corporate.html" class="text-brand-gold transition">Corporate</a>
+                <a href="venues.html" class="text-gray-400 hover:text-brand-gold transition">Venues</a>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-4">Visit Our Studio</h4>
+                <p class="text-gray-400 text-sm mb-2"><i class="fas fa-map-marker-alt text-brand-gold mr-2"></i> Banani, Dhaka, Bangladesh</p>
+                <p class="text-gray-400 text-sm"><i class="fas fa-envelope text-brand-gold mr-2"></i> corporate@bondhonevents.com</p>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 text-sm border-t border-gray-800 pt-8">
+            &copy; 2026 Bondhon Event Planners. Designed differently.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Floating Navigation Logic (Global)
+        const navToggle = document.getElementById('navToggle');
+        const fullScreenNav = document.getElementById('fullScreenNav');
+        const navIcon = document.getElementById('navIcon');
+        let isNavOpen = false;
+
+        navToggle.addEventListener('click', () => {
+            isNavOpen = !isNavOpen;
+            if (isNavOpen) {
+                fullScreenNav.classList.remove('hidden');
+                setTimeout(() => fullScreenNav.classList.remove('opacity-0'), 10);
+                navIcon.classList.remove('fa-bars');
+                navIcon.classList.add('fa-times');
+            } else {
+                fullScreenNav.classList.add('opacity-0');
+                setTimeout(() => fullScreenNav.classList.add('hidden'), 500);
+                navIcon.classList.remove('fa-times');
+                navIcon.classList.add('fa-bars');
+            }
+        });
+
+        // 2. Intersection Observer for Number Counters
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; // The lower the slower
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 10);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+
+        const statsSection = document.getElementById('stats-section');
+        let animated = false;
+
+        const observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !animated) {
+                animateCounters();
+                animated = true; // Only animate once
+            }
+        }, { threshold: 0.5 });
+
+        observer.observe(statsSection);
+
+        // 3. Corporate Testimonial Logic
+        const corpTestimonials = [
+            { 
+                text: "\"Bondhon executed our national sales meet at Le Méridien flawlessly. Their attention to corporate compliance and vendor management saved our marketing team weeks of stress.\"", 
+                author: "Syed A. Rahman",
+                title: "Head of Marketing, Major FMCG"
+            },
+            { 
+                text: "\"The 3D mapping they did for our smartphone launch at BICC went viral on social media. They understand the intersection of tech and event design perfectly.\"", 
+                author: "Nabila H.",
+                title: "Brand Director, Tech BD"
+            },
+            { 
+                text: "\"Managing an AGM with 2000+ shareholders is a nightmare. Bondhon handled the crowd management and catering with absolute military precision.\"", 
+                author: "Iftekhar Ali",
+                title: "CFO, Banking Sector"
+            }
+        ];
+        let currentCorpTest = 0;
+
+        function updateCorpTestimonial() {
+            const textEl = document.getElementById('corpTestimonialText');
+            const authorEl = document.getElementById('corpTestimonialAuthor');
+            const titleEl = document.getElementById('corpTestimonialTitle');
+            
+            textEl.style.opacity = 0;
+            authorEl.style.opacity = 0;
+            titleEl.style.opacity = 0;
+            
+            setTimeout(() => {
+                textEl.innerText = corpTestimonials[currentCorpTest].text;
+                authorEl.innerText = corpTestimonials[currentCorpTest].author;
+                titleEl.innerText = corpTestimonials[currentCorpTest].title;
+                textEl.style.opacity = 1;
+                authorEl.style.opacity = 1;
+                titleEl.style.opacity = 1;
+            }, 500);
+        }
+
+        function nextCorpTestimonial() {
+            currentCorpTest = (currentCorpTest + 1) % corpTestimonials.length;
+            updateCorpTestimonial();
+        }
+
+        function prevCorpTestimonial() {
+            currentCorpTest = (currentCorpTest - 1 + corpTestimonials.length) % corpTestimonials.length;
+            updateCorpTestimonial();
+        }
+    </script>
+</body>
+</html>

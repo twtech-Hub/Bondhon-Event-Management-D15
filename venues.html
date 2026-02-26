@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exclusive Venues | Bondhon Event Planners</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            maroon: '#780016',
+                            gold: '#D4AF37',
+                            emerald: '#047857',
+                            cream: '#FDFBF7',
+                            dark: '#1C1917'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['System-ui', 'sans-serif'],
+                        serif: ['Georgia', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Smooth transitions for filtering */
+        .venue-card {
+            transition: all 0.5s ease-in-out;
+            transform: scale(1);
+            opacity: 1;
+        }
+        .venue-card.hidden-card {
+            transform: scale(0.9);
+            opacity: 0;
+            display: none;
+        }
+        .modal-active {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-brand-cream text-brand-dark overflow-x-hidden selection:bg-brand-gold selection:text-white">
+
+    <button id="navToggle" class="fixed bottom-8 right-8 z-[60] bg-brand-maroon text-brand-gold w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform duration-300 ring-4 ring-brand-cream">
+        <i class="fas fa-bars" id="navIcon"></i>
+    </button>
+
+    <div id="fullScreenNav" class="fixed inset-0 bg-brand-dark/95 backdrop-blur-md z-50 hidden opacity-0 transition-opacity duration-500 flex flex-col items-center justify-center">
+        <div class="text-brand-gold text-4xl mb-8 font-serif italic">Bondhon</div>
+        <nav class="flex flex-col gap-6 text-center text-2xl text-white font-light">
+            <a href="index.html" class="hover:text-brand-gold transition-colors">The Canvas (Home)</a>
+            <a href="weddings.html" class="hover:text-brand-gold transition-colors">Weddings & Holud</a>
+            <a href="corporate.html" class="hover:text-brand-gold transition-colors">Corporate Events</a>
+            <a href="social.html" class="hover:text-brand-gold transition-colors">Social Gatherings</a>
+            <a href="venues.html" class="hover:text-brand-gold transition-colors text-brand-gold">Venues</a>
+            <a href="calculator.html" class="hover:text-brand-gold transition-colors">Budget Calculator</a>
+            <a href="gallery.html" class="hover:text-brand-gold transition-colors">Inspiration Gallery</a>
+            <a href="about.html" class="hover:text-brand-gold transition-colors">The Artisans</a>
+            <a href="contact.html" class="hover:text-brand-gold transition-colors">Book a Consultation</a>
+        </nav>
+    </div>
+
+    <section class="h-[80vh] relative flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 w-full h-full bg-brand-dark">
+            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=2098" class="w-full h-full object-cover opacity-50 scale-105 hover:scale-100 transition-transform duration-[20s] ease-out">
+        </div>
+        <div class="relative z-10 text-center px-6 mt-16">
+            <p class="text-brand-gold tracking-[0.3em] uppercase text-sm mb-6 font-bold drop-shadow-md">The Foundation of Great Memories</p>
+            <h1 class="text-5xl md:text-7xl font-serif text-white mb-6 drop-shadow-xl">
+                Discover The Perfect <span class="italic text-brand-gold">Canvas.</span>
+            </h1>
+            <p class="text-xl text-brand-cream/90 max-w-2xl mx-auto font-light">
+                From the royal halls of Sena Malancha to the serene lawns of Chef's Table. We hold the keys to Bangladesh's most exclusive locations.
+            </p>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <i class="fas fa-chevron-down text-2xl opacity-70"></i>
+        </div>
+    </section>
+
+    <section class="py-16 bg-brand-maroon text-brand-cream">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            <div>
+                <i class="fas fa-hand-holding-usd text-4xl text-brand-gold mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Exclusive Corporate Rates</h3>
+                <p class="text-sm text-brand-cream/80">Save up to 15% on hall rentals at top 5-star hotels when booking through our agency portal.</p>
+            </div>
+            <div>
+                <i class="fas fa-wine-glass-alt text-4xl text-brand-gold mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Waived Corkage & Fees</h3>
+                <p class="text-sm text-brand-cream/80">We negotiate away hidden external vendor fees and setup-time penalties.</p>
+            </div>
+            <div>
+                <i class="fas fa-calendar-check text-4xl text-brand-gold mb-4"></i>
+                <h3 class="text-xl font-bold mb-2">Priority Date Blocking</h3>
+                <p class="text-sm text-brand-cream/80">Get access to premium winter weekend dates before they open to the general public.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pt-24 pb-12 bg-gray-50" id="venue-portfolio">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-4xl font-serif text-brand-dark mb-10">Our Partner Venues</h2>
+            <div class="flex flex-wrap justify-center gap-4" id="filter-btns">
+                <button class="filter-btn active bg-brand-dark text-white px-6 py-2 rounded-full font-bold transition-all" data-filter="all">All Venues</button>
+                <button class="filter-btn bg-white text-gray-600 border border-gray-300 hover:border-brand-dark px-6 py-2 rounded-full font-bold transition-all" data-filter="hotel">5-Star Hotels</button>
+                <button class="filter-btn bg-white text-gray-600 border border-gray-300 hover:border-brand-dark px-6 py-2 rounded-full font-bold transition-all" data-filter="convention">Convention Centers</button>
+                <button class="filter-btn bg-white text-gray-600 border border-gray-300 hover:border-brand-dark px-6 py-2 rounded-full font-bold transition-all" data-filter="outdoor">Outdoor & Farmhouses</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="pb-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="venue-grid">
+                
+                <div class="venue-card bg-white rounded-2xl overflow-hidden shadow-lg group cursor-pointer border border-gray-100" data-category="hotel" onclick="openModal('Le Méridien Dhaka', 'hotel1.jpg', 'Grand Ballroom perfect for luxury weddings and high-end corporate galas.', 'Up to 800 Guests', 'Airport Road, Dhaka')">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1542458567-00c8b6d8cb27?q=80&w=2070" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-brand-gold text-brand-dark text-xs font-bold px-3 py-1 rounded-full uppercase">5-Star</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-serif text-brand-dark mb-1">Le Méridien Dhaka</h3>
+                        <p class="text-sm text-gray-500 mb-4"><i class="fas fa-map-marker-alt text-brand-maroon mr-1"></i> Airport Road</p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                            <span class="text-brand-emerald font-bold"><i class="fas fa-users mr-1"></i> Max 800</span>
+                            <span class="text-brand-maroon hover:text-brand-dark font-bold transition-colors">Quick View &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="venue-card bg-white rounded-2xl overflow-hidden shadow-lg group cursor-pointer border border-gray-100" data-category="convention" onclick="openModal('ICCB', 'conv1.jpg', 'International Convention City Bashundhara. Massive halls for grand weddings and expos.', 'Up to 3000 Guests', 'Bashundhara, Dhaka')">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=2012" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-brand-emerald text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Convention</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-serif text-brand-dark mb-1">ICCB (Navratri Hall)</h3>
+                        <p class="text-sm text-gray-500 mb-4"><i class="fas fa-map-marker-alt text-brand-maroon mr-1"></i> Bashundhara</p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                            <span class="text-brand-emerald font-bold"><i class="fas fa-users mr-1"></i> Max 3,000</span>
+                            <span class="text-brand-maroon hover:text-brand-dark font-bold transition-colors">Quick View &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="venue-card bg-white rounded-2xl overflow-hidden shadow-lg group cursor-pointer border border-gray-100" data-category="hotel" onclick="openModal('Radisson Blu Dhaka', 'hotel2.jpg', 'Water Garden views with exceptional premium catering services.', 'Up to 1000 Guests', 'Airport Road, Dhaka')">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?q=80&w=2069" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-brand-gold text-brand-dark text-xs font-bold px-3 py-1 rounded-full uppercase">5-Star</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-serif text-brand-dark mb-1">Radisson Blu Dhaka</h3>
+                        <p class="text-sm text-gray-500 mb-4"><i class="fas fa-map-marker-alt text-brand-maroon mr-1"></i> Cantonment</p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                            <span class="text-brand-emerald font-bold"><i class="fas fa-users mr-1"></i> Max 1,000</span>
+                            <span class="text-brand-maroon hover:text-brand-dark font-bold transition-colors">Quick View &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="venue-card bg-white rounded-2xl overflow-hidden shadow-lg group cursor-pointer border border-gray-100" data-category="convention" onclick="openModal('Sena Malancha', 'conv2.jpg', 'Highly prestigious military-operated venue ensuring top security and prestige.', 'Up to 1500 Guests', 'Cantonment, Dhaka')">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=2069" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-brand-emerald text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Convention</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-serif text-brand-dark mb-1">Sena Malancha</h3>
+                        <p class="text-sm text-gray-500 mb-4"><i class="fas fa-map-marker-alt text-brand-maroon mr-1"></i> Dhaka Cantonment</p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                            <span class="text-brand-emerald font-bold"><i class="fas fa-users mr-1"></i> Max 1,500</span>
+                            <span class="text-brand-maroon hover:text-brand-dark font-bold transition-colors">Quick View &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="venue-card bg-white rounded-2xl overflow-hidden shadow-lg group cursor-pointer border border-gray-100" data-category="outdoor" onclick="openModal('Chefs Table Courtside', 'out1.jpg', 'Beautiful open-air green fields ideal for winter Holuds and corporate retreats.', 'Up to 500 Guests', 'Madani Ave, Dhaka')">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1532712938736-6e542cc43579?q=80&w=2072" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-brand-rose text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Outdoor</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-serif text-brand-dark mb-1">Chef's Table Courtside</h3>
+                        <p class="text-sm text-gray-500 mb-4"><i class="fas fa-map-marker-alt text-brand-maroon mr-1"></i> Madani Avenue</p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                            <span class="text-brand-emerald font-bold"><i class="fas fa-users mr-1"></i> Max 500</span>
+                            <span class="text-brand-maroon hover:text-brand-dark font-bold transition-colors">Quick View &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="venue-card bg-white rounded-2xl overflow-hidden shadow-lg group cursor-pointer border border-gray-100" data-category="outdoor" onclick="openModal('Purbachal Private Farmhouse', 'out2.jpg', 'Exclusive private properties for intimate pool-side events and Mehendi nights.', 'Up to 200 Guests', 'Purbachal, Dhaka')">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=2069" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-brand-rose text-white text-xs font-bold px-3 py-1 rounded-full uppercase">Outdoor</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-serif text-brand-dark mb-1">Purbachal Premium Farms</h3>
+                        <p class="text-sm text-gray-500 mb-4"><i class="fas fa-map-marker-alt text-brand-maroon mr-1"></i> Purbachal Expressway</p>
+                        <div class="flex justify-between items-center border-t border-gray-100 pt-4">
+                            <span class="text-brand-emerald font-bold"><i class="fas fa-users mr-1"></i> Max 200</span>
+                            <span class="text-brand-maroon hover:text-brand-dark font-bold transition-colors">Quick View &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div id="venueModal" class="fixed inset-0 bg-brand-dark/90 backdrop-blur-sm z-[70] hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-4xl flex flex-col md:flex-row overflow-hidden transform scale-95 transition-transform duration-300" id="modalContent">
+            <div class="w-full md:w-1/2 h-64 md:h-auto bg-gray-200 relative">
+                <img id="modalImg" src="https://images.unsplash.com/photo-1542458567-00c8b6d8cb27?q=80&w=2070" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full md:w-1/2 p-8 lg:p-12 relative">
+                <button onclick="closeModal()" class="absolute top-6 right-6 text-gray-400 hover:text-brand-maroon text-2xl transition-colors"><i class="fas fa-times"></i></button>
+                <div class="text-brand-gold uppercase text-xs font-bold tracking-widest mb-2" id="modalCategory">Featured Venue</div>
+                <h2 class="text-4xl font-serif text-brand-dark mb-4" id="modalTitle">Venue Name</h2>
+                <p class="text-gray-500 mb-6" id="modalLocation"><i class="fas fa-map-marker-alt text-brand-maroon mr-2"></i> Location</p>
+                <p class="text-gray-700 leading-relaxed mb-8" id="modalDesc">Detailed description of the venue goes here.</p>
+                
+                <div class="bg-amber-50 rounded-xl p-4 mb-8 border border-amber-100 flex items-center gap-4">
+                    <i class="fas fa-users text-2xl text-brand-emerald"></i>
+                    <div>
+                        <div class="text-sm text-gray-500 font-bold uppercase">Capacity</div>
+                        <div class="text-xl font-bold text-brand-dark" id="modalCapacity">Up to X Guests</div>
+                    </div>
+                </div>
+
+                <button onclick="closeModal(); document.getElementById('tourForm').scrollIntoView();" class="w-full bg-brand-maroon text-white py-4 rounded-xl font-bold hover:bg-brand-dark transition shadow-lg">Schedule a Tour</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="py-24 bg-brand-dark relative overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073" class="w-full h-full object-cover opacity-20">
+        </div>
+        <div class="max-w-7xl mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center gap-12">
+            <div class="w-full md:w-1/2">
+                <h2 class="text-5xl font-serif text-white mb-6">Take the Celebration Outside Dhaka.</h2>
+                <p class="text-xl text-gray-300 mb-8 font-light">
+                    Imagine exchanging vows by the crashing waves of Cox's Bazar or surrounded by the lush tea gardens of Sylhet. Our destination team handles travel, lodging, and decor seamlessly.
+                </p>
+                <div class="flex gap-4">
+                    <span class="bg-white/10 text-brand-gold border border-brand-gold/50 px-4 py-2 rounded-full backdrop-blur-sm">Sea Pearl, Cox's Bazar</span>
+                    <span class="bg-white/10 text-brand-gold border border-brand-gold/50 px-4 py-2 rounded-full backdrop-blur-sm">Grand Sylhet Hotel</span>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 flex justify-center">
+                 <div class="w-64 h-64 border-2 border-brand-gold rounded-full flex items-center justify-center p-4 animate-[spin_30s_linear_infinite]">
+                     <div class="w-full h-full border border-dashed border-white rounded-full flex items-center justify-center">
+                         <i class="fas fa-plane text-4xl text-brand-gold -rotate-45 animate-pulse"></i>
+                     </div>
+                 </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white border-b border-gray-100">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-serif text-brand-maroon mb-4">Venue Face-off</h2>
+                <p class="text-gray-500">Torn between two locations? Compare them side-by-side.</p>
+            </div>
+
+            <div class="bg-gray-50 p-8 rounded-[2rem] border border-gray-200 shadow-sm">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-10">
+                    <select id="v1Select" class="w-full md:w-5/12 p-4 rounded-xl border border-gray-300 text-lg font-bold text-brand-dark focus:ring-brand-gold outline-none" onchange="compareVenues()">
+                        <option value="iccb">ICCB (Navratri)</option>
+                        <option value="sena">Sena Malancha</option>
+                        <option value="radisson">Radisson Blu</option>
+                    </select>
+                    <div class="w-12 h-12 rounded-full bg-brand-gold text-white flex items-center justify-center font-bold text-xl shadow-md shrink-0">VS</div>
+                    <select id="v2Select" class="w-full md:w-5/12 p-4 rounded-xl border border-gray-300 text-lg font-bold text-brand-dark focus:ring-brand-gold outline-none" onchange="compareVenues()">
+                        <option value="sena">Sena Malancha</option>
+                        <option value="iccb">ICCB (Navratri)</option>
+                        <option value="radisson">Radisson Blu</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-3 text-center divide-x divide-gray-200">
+                    <div class="p-4">
+                        <div class="text-sm text-gray-400 uppercase font-bold mb-2">Category</div>
+                        <div class="font-bold text-brand-dark text-lg" id="c1_cat">Convention</div>
+                        
+                        <div class="text-sm text-gray-400 uppercase font-bold mt-6 mb-2">Max Capacity</div>
+                        <div class="font-bold text-brand-dark text-lg" id="c1_cap">3,000</div>
+
+                        <div class="text-sm text-gray-400 uppercase font-bold mt-6 mb-2">Catering Rules</div>
+                        <div class="font-bold text-brand-dark text-lg" id="c1_food">External Allowed</div>
+                    </div>
+                    <div class="p-4 flex flex-col justify-center bg-white rounded-lg shadow-sm mx-2 items-center">
+                        <i class="fas fa-balance-scale text-3xl text-brand-emerald mb-2"></i>
+                        <p class="text-xs text-gray-500 font-bold uppercase text-center">Comparison<br>Metrics</p>
+                    </div>
+                    <div class="p-4">
+                        <div class="text-sm text-gray-400 uppercase font-bold mb-2">Category</div>
+                        <div class="font-bold text-brand-dark text-lg" id="c2_cat">Convention</div>
+                        
+                        <div class="text-sm text-gray-400 uppercase font-bold mt-6 mb-2">Max Capacity</div>
+                        <div class="font-bold text-brand-dark text-lg" id="c2_cap">1,500</div>
+
+                        <div class="text-sm text-gray-400 uppercase font-bold mt-6 mb-2">Catering Rules</div>
+                        <div class="font-bold text-brand-dark text-lg" id="c2_food">In-house Only</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-serif text-brand-dark mb-10">Strategic Event Hubs in Dhaka</h2>
+            <div class="flex flex-wrap justify-center gap-6">
+                <div class="bg-white px-8 py-4 rounded-full shadow-sm border border-gray-200 hover:border-brand-emerald hover:shadow-md transition cursor-default">
+                    <span class="font-bold text-brand-emerald"><i class="fas fa-map-pin mr-2"></i> Gulshan / Banani</span>
+                    <span class="text-sm text-gray-500 ml-2">(Premium Hotels)</span>
+                </div>
+                <div class="bg-white px-8 py-4 rounded-full shadow-sm border border-gray-200 hover:border-brand-emerald hover:shadow-md transition cursor-default">
+                    <span class="font-bold text-brand-emerald"><i class="fas fa-map-pin mr-2"></i> Bashundhara / Purbachal</span>
+                    <span class="text-sm text-gray-500 ml-2">(Massive Conventions)</span>
+                </div>
+                <div class="bg-white px-8 py-4 rounded-full shadow-sm border border-gray-200 hover:border-brand-emerald hover:shadow-md transition cursor-default">
+                    <span class="font-bold text-brand-emerald"><i class="fas fa-map-pin mr-2"></i> Cantonment Area</span>
+                    <span class="text-sm text-gray-500 ml-2">(Secure Military Halls)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
+            <div class="w-full md:w-1/2">
+                <h2 class="text-4xl font-serif text-brand-maroon mb-6">Seamless Vendor Integration</h2>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    Booking the venue is only step one. Venues in Bangladesh have strict rules about load-in times, power consumption, and external catering.
+                </p>
+                <p class="text-gray-600 mb-6 leading-relaxed">
+                    Because we work with these venues weekly, we know the floor managers, the electricians, and the acoustic limits. We design your decor to fit the venue's exact architectural limitations perfectly, ensuring zero last-minute friction.
+                </p>
+            </div>
+            <div class="w-full md:w-1/2 grid grid-cols-2 gap-4">
+                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1974" class="rounded-2xl h-48 w-full object-cover shadow-lg transform translate-y-8">
+                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2070" class="rounded-2xl h-48 w-full object-cover shadow-lg">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-amber-50">
+         <div class="max-w-4xl mx-auto px-6 text-center">
+            <i class="fas fa-star text-brand-gold text-2xl mb-6"></i>
+            <h2 class="text-3xl font-serif text-brand-dark mb-10 italic">"Bondhon suggested moving our corporate launch from a hotel to a specialized convention center, saving us 30% on food costs while doubling our visual space. The venue selection was masterful."</h2>
+            <p class="font-bold uppercase text-sm tracking-widest text-brand-emerald">- HR Director, Tech Startup</p>
+         </div>
+    </section>
+
+    <section class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-serif text-brand-dark mb-10 text-center border-l-4 border-brand-maroon pl-4 inline-block flex w-max mx-auto">Venue Protocols in BD</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="p-6 border border-gray-100 rounded-2xl bg-gray-50">
+                    <h4 class="font-bold text-brand-dark mb-2">Sound Restrictions</h4>
+                    <p class="text-gray-600 text-sm">Most venues in residential areas (like Gulshan/Banani) enforce a strict 11:30 PM sound cutoff. Convention centers are more lenient.</p>
+                </div>
+                <div class="p-6 border border-gray-100 rounded-2xl bg-gray-50">
+                    <h4 class="font-bold text-brand-dark mb-2">Outside Decorators</h4>
+                    <p class="text-gray-600 text-sm">Many 5-star hotels charge an 'outside vendor fee' if you don't use their panel. We negotiate this on your behalf.</p>
+                </div>
+                <div class="p-6 border border-gray-100 rounded-2xl bg-gray-50">
+                    <h4 class="font-bold text-brand-dark mb-2">Booking Timelines</h4>
+                    <p class="text-gray-600 text-sm">For winter dates (Nov-Jan), highly sought-after halls like Sena Malancha and ICCB require booking 4 to 6 months in advance.</p>
+                </div>
+                <div class="p-6 border border-gray-100 rounded-2xl bg-gray-50">
+                    <h4 class="font-bold text-brand-dark mb-2">Food Tasting</h4>
+                    <p class="text-gray-600 text-sm">When booking 5-star venues through us, a complimentary food tasting session for 4 people is standard practice.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tourForm" class="py-24 bg-brand-maroon relative">
+        <div class="max-w-4xl mx-auto px-6 relative z-10 flex flex-col md:flex-row gap-12 items-center">
+            <div class="w-full md:w-1/2 text-white">
+                <h2 class="text-4xl font-serif mb-4">Let's walk the space.</h2>
+                <p class="text-brand-cream/80 mb-6">A blueprint is nothing compared to standing in the hall. Schedule a guided venue tour with our architects.</p>
+                <ul class="space-y-3 font-bold text-brand-gold">
+                    <li><i class="fas fa-check mr-2"></i> Discuss Layouts On-site</li>
+                    <li><i class="fas fa-check mr-2"></i> Lighting & Acoustic Check</li>
+                    <li><i class="fas fa-check mr-2"></i> On-the-spot Decor Estimates</li>
+                </ul>
+            </div>
+            <div class="w-full md:w-1/2">
+                <form class="bg-white p-8 rounded-3xl shadow-xl" onsubmit="event.preventDefault(); alert('Tour requested! We will call to confirm your schedule.'); this.reset();">
+                    <input type="text" placeholder="Your Name" required class="w-full mb-4 p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-gold outline-none">
+                    <input type="tel" placeholder="Phone Number" required class="w-full mb-4 p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-gold outline-none">
+                    <select class="w-full mb-6 p-4 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-brand-gold outline-none text-gray-500">
+                        <option>Interested in 5-Star Hotels</option>
+                        <option>Interested in Convention Centers</option>
+                        <option>Interested in Outdoor Venues</option>
+                        <option>Not sure, need advice</option>
+                    </select>
+                    <button type="submit" class="w-full bg-brand-gold text-brand-dark py-4 rounded-xl font-bold hover:bg-white hover:border hover:border-brand-gold transition shadow-lg">Request Venue Tour</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-dark text-white pt-20 pb-10 rounded-t-[3rem] -mt-10 relative z-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+            <div>
+                <h3 class="text-3xl font-serif text-brand-gold mb-6 italic">Bondhon</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Redefining event architecture in Bangladesh. Creating legacy moments through impeccable design and flawless execution.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+                <h4 class="font-bold text-lg mb-4">Quick Portals</h4>
+                <a href="weddings.html" class="text-gray-400 hover:text-brand-gold transition">Weddings</a>
+                <a href="corporate.html" class="text-gray-400 hover:text-brand-gold transition">Corporate</a>
+                <a href="venues.html" class="text-brand-gold transition">Venues</a>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-4">Visit Our Studio</h4>
+                <p class="text-gray-400 text-sm mb-2"><i class="fas fa-map-marker-alt text-brand-gold mr-2"></i> Banani, Dhaka, Bangladesh</p>
+                <p class="text-gray-400 text-sm"><i class="fas fa-envelope text-brand-gold mr-2"></i> venues@bondhonevents.com</p>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 text-sm border-t border-gray-800 pt-8">
+            &copy; 2026 Bondhon Event Planners. Designed differently.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Floating Navigation Logic
+        const navToggle = document.getElementById('navToggle');
+        const fullScreenNav = document.getElementById('fullScreenNav');
+        const navIcon = document.getElementById('navIcon');
+        let isNavOpen = false;
+
+        navToggle.addEventListener('click', () => {
+            isNavOpen = !isNavOpen;
+            if (isNavOpen) {
+                fullScreenNav.classList.remove('hidden');
+                setTimeout(() => fullScreenNav.classList.remove('opacity-0'), 10);
+                navIcon.classList.remove('fa-bars');
+                navIcon.classList.add('fa-times');
+            } else {
+                fullScreenNav.classList.add('opacity-0');
+                setTimeout(() => fullScreenNav.classList.add('hidden'), 500);
+                navIcon.classList.remove('fa-times');
+                navIcon.classList.add('fa-bars');
+            }
+        });
+
+        // 2. Interactive Venue Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const venueCards = document.querySelectorAll('.venue-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button styles
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-dark', 'text-white');
+                    b.classList.add('bg-white', 'text-gray-600');
+                });
+                btn.classList.remove('bg-white', 'text-gray-600');
+                btn.classList.add('bg-brand-dark', 'text-white');
+
+                const filter = btn.getAttribute('data-filter');
+
+                // Filter logic
+                venueCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden-card');
+                    } else {
+                        card.classList.add('hidden-card');
+                    }
+                });
+            });
+        });
+
+        // 3. Quick-View Modal Logic
+        const modal = document.getElementById('venueModal');
+        const modalContent = document.getElementById('modalContent');
+        
+        function openModal(title, img, desc, capacity, location) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('modalCapacity').innerText = capacity;
+            document.getElementById('modalLocation').innerHTML = `<i class="fas fa-map-marker-alt text-brand-maroon mr-2"></i> ${location}`;
+            
+            // Dummy image mapping just for visual presentation
+            document.getElementById('modalImg').src = 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=2098';
+
+            modal.classList.remove('hidden');
+            document.body.classList.add('modal-active'); // Prevent background scrolling
+            
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            document.body.classList.remove('modal-active');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Close modal on background click
+        modal.addEventListener('click', (e) => {
+            if(e.target === modal) closeModal();
+        });
+
+        // 4. Venue Comparison Database Logic
+        const venueData = {
+            iccb: { cat: 'Convention', cap: '3,000', food: 'External Allowed' },
+            sena: { cat: 'Convention', cap: '1,500', food: 'In-house Only' },
+            radisson: { cat: '5-Star Hotel', cap: '1,000', food: 'In-house Only' }
+        };
+
+        function compareVenues() {
+            const v1 = document.getElementById('v1Select').value;
+            const v2 = document.getElementById('v2Select').value;
+
+            document.getElementById('c1_cat').innerText = venueData[v1].cat;
+            document.getElementById('c1_cap').innerText = venueData[v1].cap;
+            document.getElementById('c1_food').innerText = venueData[v1].food;
+
+            document.getElementById('c2_cat').innerText = venueData[v2].cat;
+            document.getElementById('c2_cap').innerText = venueData[v2].cap;
+            document.getElementById('c2_food').innerText = venueData[v2].food;
+        }
+    </script>
+</body>
+</html>

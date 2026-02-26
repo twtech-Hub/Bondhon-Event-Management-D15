@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bondhon Event Planners | Crafting Memories</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            maroon: '#780016',
+                            gold: '#D4AF37',
+                            emerald: '#047857',
+                            cream: '#FDFBF7',
+                            dark: '#1C1917'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['System-ui', 'sans-serif'],
+                        serif: ['Georgia', 'serif'] // For that elegant, non-techy feel
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-cream text-brand-dark overflow-x-hidden selection:bg-brand-gold selection:text-white">
+
+    <button id="navToggle" class="fixed bottom-8 right-8 z-[60] bg-brand-maroon text-brand-gold w-16 h-16 rounded-full shadow-2xl flex items-center justify-center text-2xl hover:scale-110 transition-transform duration-300 ring-4 ring-brand-cream">
+        <i class="fas fa-bars" id="navIcon"></i>
+    </button>
+
+    <div id="fullScreenNav" class="fixed inset-0 bg-brand-dark/95 backdrop-blur-md z-50 hidden opacity-0 transition-opacity duration-500 flex flex-col items-center justify-center">
+        <div class="text-brand-gold text-4xl mb-8 font-serif italic">Bondhon</div>
+        <nav class="flex flex-col gap-6 text-center text-2xl text-white font-light">
+            <a href="index.html" class="hover:text-brand-gold transition-colors">The Canvas (Home)</a>
+            <a href="weddings.html" class="hover:text-brand-gold transition-colors">Weddings & Holud</a>
+            <a href="corporate.html" class="hover:text-brand-gold transition-colors">Corporate Events</a>
+            <a href="social.html" class="hover:text-brand-gold transition-colors">Social Gatherings</a>
+            <a href="venues.html" class="hover:text-brand-gold transition-colors">Venues</a>
+            <a href="calculator.html" class="hover:text-brand-gold transition-colors">Budget Calculator</a>
+            <a href="gallery.html" class="hover:text-brand-gold transition-colors">Inspiration Gallery</a>
+            <a href="about.html" class="hover:text-brand-gold transition-colors">The Artisans</a>
+            <a href="contact.html" class="hover:text-brand-gold transition-colors">Book a Consultation</a>
+        </nav>
+    </div>
+
+    <section class="min-h-screen flex flex-col lg:flex-row relative">
+        <div class="w-full lg:w-1/2 p-12 lg:p-24 flex flex-col justify-center bg-brand-cream z-10">
+            <p class="text-brand-emerald tracking-widest uppercase text-sm mb-4 font-bold">Welcome to a new era of celebrations</p>
+            <h1 class="text-6xl lg:text-8xl font-serif text-brand-maroon leading-tight mb-8">
+                Your Story,<br>
+                <span class="italic text-brand-gold">Our Masterpiece.</span>
+            </h1>
+            <p class="text-xl text-gray-600 mb-10 max-w-lg">
+                We don't just manage events; we weave the rich tapestry of Bangladeshi culture into unforgettable experiences.
+            </p>
+            <button onclick="document.getElementById('calculator').scrollIntoView()" class="bg-brand-maroon text-brand-cream px-8 py-4 rounded-full w-max hover:bg-brand-dark transition-colors text-lg flex items-center gap-3 shadow-lg">
+                Estimate Your Event <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+        <div class="w-full lg:w-1/2 h-screen relative overflow-hidden hidden lg:block">
+            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2069" alt="Event Decor" class="absolute inset-0 w-full h-full object-cover transform hover:scale-105 transition-transform duration-[10s]">
+            <div class="absolute inset-0 bg-gradient-to-l from-transparent to-brand-cream"></div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-brand-emerald text-brand-cream relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-12 bg-brand-cream rounded-b-[100%]"></div>
+        <div class="max-w-6xl mx-auto px-6 text-center mt-12">
+            <i class="fas fa-quote-left text-4xl text-brand-gold opacity-50 mb-6"></i>
+            <h2 class="text-3xl lg:text-5xl font-serif leading-relaxed font-light">
+                Whether it's the vibrant colors of a <span class="text-brand-gold font-bold">Gaye Holud</span> or the precision of a high-stakes <span class="text-brand-gold font-bold">Corporate Gala</span>, we bring soul to every detail.
+            </h2>
+        </div>
+        <div class="absolute bottom-0 left-0 w-full h-12 bg-white rounded-t-[100%]"></div>
+    </section>
+
+    <section class="py-24 bg-white" id="services">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-serif text-brand-maroon mb-4">Curated Experiences</h2>
+                <p class="text-gray-500">Select an avenue to explore</p>
+            </div>
+            <div class="flex flex-col lg:flex-row gap-4 h-[600px]" id="categoryContainer">
+                <div class="category-card flex-1 bg-gray-100 rounded-3xl overflow-hidden relative group cursor-pointer transition-all duration-500 h-full" onmouseover="expandCard(this)">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2070" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <h3 class="text-3xl font-serif mb-2">Weddings</h3>
+                        <p class="hidden group-hover:block transition-all text-brand-cream">Traditional, Destination & Receptions</p>
+                    </div>
+                </div>
+                <div class="category-card flex-1 bg-gray-100 rounded-3xl overflow-hidden relative group cursor-pointer transition-all duration-500 h-full" onmouseover="expandCard(this)">
+                    <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=2012" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <h3 class="text-3xl font-serif mb-2">Corporate</h3>
+                        <p class="hidden group-hover:block transition-all text-brand-cream">Product Launches, Seminars & Galas</p>
+                    </div>
+                </div>
+                <div class="category-card flex-1 bg-gray-100 rounded-3xl overflow-hidden relative group cursor-pointer transition-all duration-500 h-full" onmouseover="expandCard(this)">
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=2069" class="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8 text-white">
+                        <h3 class="text-3xl font-serif mb-2">Social Gathering</h3>
+                        <p class="hidden group-hover:block transition-all text-brand-cream">Birthdays, Anniversaries & Milestones</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 bg-amber-50">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div>
+                <div class="text-5xl text-brand-maroon mb-4"><i class="fas fa-users"></i></div>
+                <h4 class="text-4xl font-bold text-brand-dark mb-2">500+</h4>
+                <p class="text-gray-600">Events Executed in BD</p>
+            </div>
+            <div>
+                <div class="text-5xl text-brand-maroon mb-4"><i class="fas fa-handshake"></i></div>
+                <h4 class="text-4xl font-bold text-brand-dark mb-2">50+</h4>
+                <p class="text-gray-600">Partner Venues</p>
+            </div>
+            <div>
+                <div class="text-5xl text-brand-maroon mb-4"><i class="fas fa-camera"></i></div>
+                <h4 class="text-4xl font-bold text-brand-dark mb-2">100%</h4>
+                <p class="text-gray-600">Picture Perfect</p>
+            </div>
+            <div>
+                <div class="text-5xl text-brand-maroon mb-4"><i class="fas fa-heart"></i></div>
+                <h4 class="text-4xl font-bold text-brand-dark mb-2">24/7</h4>
+                <p class="text-gray-600">Client Support</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-brand-dark text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl font-serif text-brand-gold mb-16 text-center">How We Craft Magic</h2>
+            <div class="flex flex-col md:flex-row justify-between items-start relative">
+                <div class="absolute top-8 left-0 w-full h-1 bg-gray-700 hidden md:block"></div>
+                
+                <div class="relative z-10 flex flex-col items-center text-center w-full md:w-1/4 mb-8 md:mb-0">
+                    <div class="w-16 h-16 rounded-full bg-brand-maroon flex items-center justify-center text-2xl mb-6 ring-4 ring-brand-dark">1</div>
+                    <h4 class="text-xl font-bold mb-2">The 'Adda'</h4>
+                    <p class="text-gray-400 text-sm px-4">We sit over cha and understand your exact vision and budget.</p>
+                </div>
+                <div class="relative z-10 flex flex-col items-center text-center w-full md:w-1/4 mb-8 md:mb-0">
+                    <div class="w-16 h-16 rounded-full bg-brand-emerald flex items-center justify-center text-2xl mb-6 ring-4 ring-brand-dark">2</div>
+                    <h4 class="text-xl font-bold mb-2">The Blueprint</h4>
+                    <p class="text-gray-400 text-sm px-4">3D designs, venue shortlisting, and vendor finalization.</p>
+                </div>
+                <div class="relative z-10 flex flex-col items-center text-center w-full md:w-1/4 mb-8 md:mb-0">
+                    <div class="w-16 h-16 rounded-full bg-brand-gold text-brand-dark flex items-center justify-center text-2xl mb-6 ring-4 ring-brand-dark">3</div>
+                    <h4 class="text-xl font-bold mb-2">The Setup</h4>
+                    <p class="text-gray-400 text-sm px-4">Our artisans and tech crew build your dream ground-up.</p>
+                </div>
+                <div class="relative z-10 flex flex-col items-center text-center w-full md:w-1/4">
+                    <div class="w-16 h-16 rounded-full bg-white text-brand-dark flex items-center justify-center text-2xl mb-6 ring-4 ring-brand-dark">4</div>
+                    <h4 class="text-xl font-bold mb-2">The Celebration</h4>
+                    <p class="text-gray-400 text-sm px-4">You enjoy. We handle the backstage chaos flawlessly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculator" class="py-24 bg-white relative overflow-hidden">
+        <div class="absolute -right-20 -top-20 w-96 h-96 bg-brand-gold/10 rounded-full blur-3xl"></div>
+        <div class="max-w-4xl mx-auto px-6 relative z-10">
+            <div class="bg-amber-50 p-10 lg:p-16 rounded-[3rem] shadow-xl border border-amber-100">
+                <h2 class="text-4xl font-serif text-brand-maroon mb-2">Instant Budget Teaser</h2>
+                <p class="text-gray-600 mb-10">Get a rough estimate for your upcoming event instantly.</p>
+                
+                <form id="budgetForm" class="space-y-8" onsubmit="event.preventDefault(); calculateBudget();">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Event Type</label>
+                        <select id="eventType" class="w-full p-4 rounded-xl border-gray-300 shadow-sm focus:ring-brand-maroon focus:border-brand-maroon bg-white text-lg">
+                            <option value="500000">Wedding / Reception</option>
+                            <option value="200000">Gaye Holud</option>
+                            <option value="300000">Corporate Event</option>
+                            <option value="100000">Birthday / Private Party</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Expected Guests: <span id="guestCount" class="text-brand-maroon">500</span></label>
+                        <input type="range" id="guests" min="50" max="2000" step="50" value="500" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-brand-maroon" oninput="document.getElementById('guestCount').innerText = this.value">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2">Decoration Tier</label>
+                        <div class="grid grid-cols-3 gap-4">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="tier" value="1" class="peer sr-only" checked>
+                                <div class="p-4 text-center rounded-xl border-2 border-gray-200 peer-checked:border-brand-maroon peer-checked:bg-brand-maroon/5 hover:bg-gray-50 transition-all">Standard</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="tier" value="1.5" class="peer sr-only">
+                                <div class="p-4 text-center rounded-xl border-2 border-gray-200 peer-checked:border-brand-gold peer-checked:bg-brand-gold/10 hover:bg-gray-50 transition-all">Premium</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="tier" value="2.5" class="peer sr-only">
+                                <div class="p-4 text-center rounded-xl border-2 border-gray-200 peer-checked:border-brand-emerald peer-checked:bg-brand-emerald/10 hover:bg-gray-50 transition-all">Luxury</div>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-brand-maroon text-white py-5 rounded-xl text-xl font-bold hover:bg-brand-dark transition-colors shadow-lg">Calculate Estimate</button>
+                </form>
+
+                <div id="resultBox" class="mt-8 hidden bg-white p-6 rounded-2xl border-l-4 border-brand-emerald shadow-sm">
+                    <p class="text-sm text-gray-500 mb-1">Estimated Starting Budget:</p>
+                    <p class="text-4xl font-bold text-brand-dark">৳ <span id="estAmount">0</span></p>
+                    <p class="text-xs text-gray-400 mt-2">*This is a rough estimate excluding venue rental. Let's talk for a precise quote.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-serif text-brand-dark mb-10 border-b-2 border-brand-gold pb-4 inline-block">Trending Themes in Dhaka</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="relative group overflow-hidden rounded-2xl h-80">
+                    <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1974" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                        <h3 class="text-white text-2xl font-serif border border-white p-4 backdrop-blur-sm">Royal Rajwada</h3>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl h-80">
+                    <img src="https://images.unsplash.com/photo-1542458567-00c8b6d8cb27?q=80&w=2070" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                        <h3 class="text-white text-2xl font-serif border border-white p-4 backdrop-blur-sm">Floral Minimalist</h3>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl h-80">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=1974" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                        <h3 class="text-white text-2xl font-serif border border-white p-4 backdrop-blur-sm">Neon Cyber-Corporate</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white text-center">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-xl text-brand-emerald font-bold uppercase tracking-widest mb-12">Whispers of Joy</h2>
+            <div id="testimonialText" class="text-3xl lg:text-4xl font-serif italic text-gray-700 min-h-[150px] transition-opacity duration-500">
+                "They transformed Sena Malancha into a literal fairytale for our daughter's reception. The floral work was breathtaking."
+            </div>
+            <div id="testimonialAuthor" class="mt-8 text-lg font-bold text-brand-maroon transition-opacity duration-500">
+                - Mrs. Rahman, Dhaka
+            </div>
+            <div class="flex justify-center gap-4 mt-8">
+                <button onclick="prevTestimonial()" class="w-12 h-12 rounded-full border border-gray-300 hover:bg-brand-maroon hover:text-white transition-colors"><i class="fas fa-chevron-left"></i></button>
+                <button onclick="nextTestimonial()" class="w-12 h-12 rounded-full border border-gray-300 hover:bg-brand-maroon hover:text-white transition-colors"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-gray-50 border-y border-gray-200 overflow-hidden">
+        <div class="text-center mb-6 text-sm text-gray-500 font-bold uppercase">We bring life to top venues including</div>
+        <div class="flex space-x-12 animate-[marquee_20s_linear_infinite] whitespace-nowrap items-center px-4">
+            <span class="text-2xl font-bold text-gray-400">Radisson Blu Dhaka</span>
+            <span class="text-2xl font-bold text-gray-400">•</span>
+            <span class="text-2xl font-bold text-gray-400">Le Méridien</span>
+            <span class="text-2xl font-bold text-gray-400">•</span>
+            <span class="text-2xl font-bold text-gray-400">Sena Malancha</span>
+            <span class="text-2xl font-bold text-gray-400">•</span>
+            <span class="text-2xl font-bold text-gray-400">ICCB</span>
+            <span class="text-2xl font-bold text-gray-400">•</span>
+            <span class="text-2xl font-bold text-gray-400">Bangabandhu CIC</span>
+            <span class="text-2xl font-bold text-gray-400">•</span>
+            <span class="text-2xl font-bold text-gray-400">Pan Pacific Sonargaon</span>
+        </div>
+        <style>
+            @keyframes marquee {
+                0% { transform: translateX(0%); }
+                100% { transform: translateX(-50%); }
+            }
+        </style>
+    </section>
+
+    <section class="py-24 bg-brand-cream">
+        <div class="max-w-3xl mx-auto px-6">
+            <h2 class="text-4xl font-serif text-brand-dark mb-12 text-center">Questions on your mind?</h2>
+            <div class="space-y-4">
+                <details class="group bg-white rounded-2xl shadow-sm border border-gray-100 p-6 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg list-none">
+                        Do you handle catering as well?
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-brand-maroon"></i></span>
+                    </summary>
+                    <p class="text-gray-600 mt-4 leading-relaxed">Yes! While decor is our primary art, we have exclusive tie-ups with top caterers in Dhaka to provide a seamless, full-service experience.</p>
+                </details>
+                <details class="group bg-white rounded-2xl shadow-sm border border-gray-100 p-6 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg list-none">
+                        How early should we book you?
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-brand-maroon"></i></span>
+                    </summary>
+                    <p class="text-gray-600 mt-4 leading-relaxed">For winter weddings (Nov-Feb), we recommend booking at least 3 to 4 months in advance as dates fill up incredibly fast in Bangladesh.</p>
+                </details>
+                <details class="group bg-white rounded-2xl shadow-sm border border-gray-100 p-6 cursor-pointer">
+                    <summary class="flex justify-between items-center font-bold text-lg list-none">
+                        Do you work outside Dhaka?
+                        <span class="transition group-open:rotate-180"><i class="fas fa-chevron-down text-brand-maroon"></i></span>
+                    </summary>
+                    <p class="text-gray-600 mt-4 leading-relaxed">Absolutely. We frequently execute destination weddings in Sylhet, Cox's Bazar, and major corporate events in Chittagong.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-brand-maroon relative">
+        <div class="max-w-5xl mx-auto px-6 relative z-10 flex flex-col md:flex-row gap-12 items-center">
+            <div class="w-full md:w-1/2 text-white">
+                <h2 class="text-5xl font-serif mb-6">Let's start the conversation.</h2>
+                <p class="text-brand-cream/80 text-lg mb-8">Drop your details below, and our lead planner will call you within 24 hours.</p>
+                <div class="flex gap-4">
+                    <a href="tel:+880123456789" class="text-brand-gold hover:text-white transition"><i class="fas fa-phone text-2xl"></i></a>
+                    <a href="#" class="text-brand-gold hover:text-white transition"><i class="fab fa-whatsapp text-2xl"></i></a>
+                    <a href="#" class="text-brand-gold hover:text-white transition"><i class="fab fa-facebook text-2xl"></i></a>
+                </div>
+            </div>
+            <div class="w-full md:w-1/2">
+                <form class="bg-white p-8 rounded-3xl shadow-2xl" onsubmit="event.preventDefault(); alert('Message sent! Our team will contact you soon.'); this.reset();">
+                    <input type="text" placeholder="Your Name" required class="w-full mb-4 p-4 rounded-xl bg-gray-50 border-none focus:ring-2 focus:ring-brand-emerald">
+                    <input type="tel" placeholder="Phone Number (e.g. 017...)" required class="w-full mb-4 p-4 rounded-xl bg-gray-50 border-none focus:ring-2 focus:ring-brand-emerald">
+                    <input type="date" class="w-full mb-6 p-4 rounded-xl bg-gray-50 border-none focus:ring-2 focus:ring-brand-emerald text-gray-500">
+                    <button class="w-full bg-brand-emerald text-white py-4 rounded-xl font-bold hover:bg-emerald-800 transition shadow-lg">Request Callback</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-dark text-white pt-20 pb-10 rounded-t-[3rem] -mt-10 relative z-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+            <div>
+                <h3 class="text-3xl font-serif text-brand-gold mb-6 italic">Bondhon</h3>
+                <p class="text-gray-400 text-sm leading-relaxed">Redefining event architecture in Bangladesh. Creating legacy moments through impeccable design and flawless execution.</p>
+            </div>
+            <div class="flex flex-col gap-3">
+                <h4 class="font-bold text-lg mb-4">Quick Portals</h4>
+                <a href="weddings.html" class="text-gray-400 hover:text-brand-gold transition">Weddings</a>
+                <a href="corporate.html" class="text-gray-400 hover:text-brand-gold transition">Corporate</a>
+                <a href="venues.html" class="text-gray-400 hover:text-brand-gold transition">Venues</a>
+            </div>
+            <div>
+                <h4 class="font-bold text-lg mb-4">Visit Our Studio</h4>
+                <p class="text-gray-400 text-sm mb-2"><i class="fas fa-map-marker-alt text-brand-gold mr-2"></i> Banani, Dhaka, Bangladesh</p>
+                <p class="text-gray-400 text-sm"><i class="fas fa-envelope text-brand-gold mr-2"></i> hello@bondhonevents.com</p>
+            </div>
+        </div>
+        <div class="text-center text-gray-600 text-sm border-t border-gray-800 pt-8">
+            &copy; 2026 Bondhon Event Planners. Designed differently.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Floating Navigation Logic
+        const navToggle = document.getElementById('navToggle');
+        const fullScreenNav = document.getElementById('fullScreenNav');
+        const navIcon = document.getElementById('navIcon');
+        let isNavOpen = false;
+
+        navToggle.addEventListener('click', () => {
+            isNavOpen = !isNavOpen;
+            if (isNavOpen) {
+                fullScreenNav.classList.remove('hidden');
+                setTimeout(() => fullScreenNav.classList.remove('opacity-0'), 10);
+                navIcon.classList.remove('fa-bars');
+                navIcon.classList.add('fa-times');
+            } else {
+                fullScreenNav.classList.add('opacity-0');
+                setTimeout(() => fullScreenNav.classList.add('hidden'), 500);
+                navIcon.classList.remove('fa-times');
+                navIcon.classList.add('fa-bars');
+            }
+        });
+
+        // 2. Expandable Cards Logic
+        function expandCard(element) {
+            const cards = document.querySelectorAll('.category-card');
+            cards.forEach(card => {
+                card.classList.remove('flex-[2]');
+                card.classList.add('flex-1');
+            });
+            element.classList.remove('flex-1');
+            element.classList.add('flex-[2]');
+        }
+
+        // 3. Budget Calculator Logic
+        function calculateBudget() {
+            const baseCost = parseInt(document.getElementById('eventType').value);
+            const guests = parseInt(document.getElementById('guests').value);
+            const tierMultiplier = parseFloat(document.querySelector('input[name="tier"]:checked').value);
+            
+            // Formula: Base Event Cost + (Guest Count * Food/Seating Cost * Decor Tier)
+            const guestCostFactor = 1200; // average tk per guest
+            const total = baseCost + (guests * guestCostFactor * tierMultiplier);
+            
+            const resultBox = document.getElementById('resultBox');
+            const estAmount = document.getElementById('estAmount');
+            
+            // Format number to BD Currency style
+            estAmount.innerText = total.toLocaleString('en-IN');
+            
+            resultBox.classList.remove('hidden');
+            resultBox.classList.add('animate-pulse');
+            setTimeout(() => resultBox.classList.remove('animate-pulse'), 500);
+        }
+
+        // 4. Testimonial Logic
+        const testimonials = [
+            { text: "\"They transformed Sena Malancha into a literal fairytale for our daughter's reception. The floral work was breathtaking.\"", author: "- Mrs. Rahman, Dhaka" },
+            { text: "\"Our corporate product launch at Radisson was flawless. The tech integration and stage design were world-class.\"", author: "- Ahmed K., Tech CEO" },
+            { text: "\"From the Holud rickshaw props to the grand stage, Bondhon made our wedding stress-free and visually stunning.\"", author: "- Farhan & Sarah" }
+        ];
+        let currentTestimonial = 0;
+
+        function updateTestimonial() {
+            const textEl = document.getElementById('testimonialText');
+            const authorEl = document.getElementById('testimonialAuthor');
+            
+            textEl.style.opacity = 0;
+            authorEl.style.opacity = 0;
+            
+            setTimeout(() => {
+                textEl.innerText = testimonials[currentTestimonial].text;
+                authorEl.innerText = testimonials[currentTestimonial].author;
+                textEl.style.opacity = 1;
+                authorEl.style.opacity = 1;
+            }, 500);
+        }
+
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            updateTestimonial();
+        }
+
+        function prevTestimonial() {
+            currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+            updateTestimonial();
+        }
+    </script>
+</body>
+</html>
